@@ -293,7 +293,7 @@ DOCUMENTAIRES = [
 
 # Documents gardés hors ligne tant qu'Antoine n'a pas validé leur publication
 # (adresse personnelle, rapport de stage, sujet de TP). Mettre à True pour les publier.
-PUBLIER = {"TP6": False, "RAPPORT_STAGE": False, "LM": False}
+PUBLIER = {"TP6": True, "RAPPORT_STAGE": True, "LM": False}
 DOCS_PRIVES = {
     "TP6": (doc("tp6-iptables-gns3", "TP6 · iptables sous GNS3", "PDF · 7 pages · mes réponses"),
             absent("TP6 · iptables sous GNS3", "Compte rendu de 7 pages", "Sur demande")),
