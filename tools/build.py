@@ -54,19 +54,19 @@ COMPETENCES = [
         "n": 1, "id": "realiser", "verbe": "Réaliser", "titre": "Réaliser un développement d’application",
         "couleur": "c1",
         "but1": {
-            "contexte": "R2.02 · Développement d’applications avec IHM",
+            "contexte": "R2.02 - Développement d’applications avec IHM",
             "justification": [
                 "Ce projet m’a permis de consolider mes compétences en développement en réalisant une application complète et fonctionnelle. Mon code est organisé de manière claire et cohérente malgré quelques maladresses, pour cette raison je me suis mis « en cours d’acquisition », avec des méthodes compréhensibles et une structure facile à lire. J’ai pris soin d’éviter les répétitions en factorisant les parties du code qui se répétaient.",
                 "Avant de coder, j’ai conçu précisément l’architecture du projet grâce à Figma, ce qui m’a aidé à visualiser les différentes pages et à mieux structurer mon travail. J’ai également documenté mes choix techniques pour expliquer mes décisions et assurer la clarté du projet.",
             ],
             "traces": [
-                doc("rapport-morpion-javafx", "Rapport du projet Tic-Tac-Toe", "PDF · 10 pages · mai 2025"),
+                doc("rapport-morpion-javafx", "Rapport du projet Tic-Tac-Toe", "PDF - 10 pages - mai 2025"),
                 img("morpion", "Le morpion en JavaFX"),
                 lien("https://github.com/rioulantoine/morpion-javafx", "morpion-javafx", "Code source sur GitHub"),
             ],
         },
         "but2": {
-            "contexte": "SAÉ 3.01 EcoGestUM · stage chez IWAN",
+            "contexte": "SAÉ 3.01 EcoGestUM - stage chez IWAN",
             "justification": [
                 "Ce projet autour du site web EcoGestUM m’a permis de consolider mes compétences en développement en réalisant une application complète et fonctionnelle. Les méthodes utilisées sont compréhensibles et la structure du projet reste facile à lire. J’ai également veillé à limiter les répétitions en factorisant les parties de code communes.",
                 "Avant de commencer le développement, j’ai conçu l’architecture du site à l’aide de Figma, ce qui m’a permis de visualiser les différentes pages, leur enchaînement et leur organisation. Cette étape de conception m’a aidé à mieux structurer mon travail et à anticiper les besoins du projet. J’ai aussi pris soin de documenter mes choix techniques afin d’expliquer mes décisions et de garantir une meilleure compréhension du fonctionnement global du site.",
@@ -74,8 +74,8 @@ COMPETENCES = [
                 "Enfin, pour valider la qualité des applications développées, j’ai mis en place des phases de tests rigoureuses. Chaque fonctionnalité a été testée afin de s’assurer qu’elle répondait parfaitement aux critères d’acceptation définis dans les spécifications. Les bugs identifiés ont fait l’objet d’une analyse des écarts et ont été méthodiquement corrigés, garantissant ainsi la stabilité et la fiabilité du produit final.",
             ],
             "traces": [
-                img("ecogestum-site", "EcoGestUM · page d’accueil du site"),
-                img("figma-maquette", "Figma · maquette d’EcoGestUM"),
+                img("ecogestum-site", "EcoGestUM - page d’accueil du site"),
+                img("figma-maquette", "Figma - maquette d’EcoGestUM"),
                 img("roulottes-site", "Site conçu pendant le stage pour Roulottes & Nature", large=True),
                 lien("https://resawan.fr/PHPSITE-ROULOTTEETNATURE/index.php?page=accueil", "Site Roulottes & Nature", "Voir le site en ligne"),
                 lien("https://github.com/rioulantoine/EcoGestUM", "EcoGestUM", "Code source sur GitHub"),
@@ -86,26 +86,26 @@ COMPETENCES = [
         "n": 2, "id": "optimiser", "verbe": "Optimiser", "titre": "Optimiser des applications",
         "couleur": "c2",
         "but1": {
-            "contexte": "S2.02 · Exploration algorithmique d’un problème",
+            "contexte": "S2.02 - Exploration algorithmique d’un problème",
             "justification": [
                 "Ce projet m’a appris à bien analyser un problème algorithmique afin de l’implémenter en Java, grâce à la SAÉ où il fallait transformer un donjon en graphe afin de comparer différents algorithmes. J’ai pu notamment analyser un problème complexe, en identifiant clairement les éléments clés à traiter : nœuds, arêtes…",
                 "J’ai aussi comparé plusieurs algorithmes (A*, BFS et DFS) en testant leurs performances et en m’appuyant sur des critères concrets comme la rapidité selon différentes situations de donjons. Nous avons ainsi analysé les 3 algorithmes sur les 6 donjons donnés et 2 que nous avons créés, afin de montrer que certains algorithmes étaient plus efficaces que d’autres.",
                 "Pour les 3 algorithmes, je me suis appuyé sur les algorithmes étudiés en cours afin de retranscrire les outils mis à disposition.",
             ],
             "traces": [
-                doc("rapport-sae-2-02", "Rapport final SAÉ 2.02", "PDF · 10 pages · avec Marc Foucher"),
+                doc("rapport-sae-2-02", "Rapport final SAÉ 2.02", "PDF - 10 pages - avec Marc Foucher"),
                 lien("https://github.com/rioulantoine/ExplorationAlgorithmique", "ExplorationAlgorithmique", "Code source sur GitHub"),
             ],
         },
         "but2": {
-            "contexte": "Chiffrement de Hill · paiement en ligne chez IWAN",
+            "contexte": "Chiffrement de Hill - paiement en ligne chez IWAN",
             "justification": [
                 "Cet exercice m’a permis de consolider mes compétences en programmation et en algorithmique à travers la mise en œuvre du chiffrement de Hill. J’ai notamment développé une fonction permettant de générer automatiquement une clé valide sous forme de matrice, en vérifiant que son déterminant est inversible modulo 26. Le code est structuré de manière claire et compréhensible, ce qui justifie mon positionnement quasiment total en « acquis ».",
                 "L’une des demandes lors de mon stage a été la création d’une page de paiement en ligne à partir d’une URL. Pour cela, il m’a été demandé de choisir le meilleur chiffrement de données pour sécuriser l’URL. J’ai donc analysé les contraintes spécifiques liées au web et aux requêtes HTTP. Face au risque de falsification du prix en modifiant directement l’URL, j’ai opté pour un algorithme de chiffrement affine reposant sur la fonction f(x) = (ax + b) mod 95.",
                 "J’ai justifié ce choix en comparant plusieurs approches : j’ai écarté les chiffrements complexes qui génèrent des blocs d’octets nécessitant de lourds encodages, car ils risquaient de corrompre la structure même de l’URL. L’algorithme affine s’est avéré le plus pertinent : il est extrêmement rapide pour masquer une donnée courte et ne génère que des caractères lisibles. Pour la récupération des données du site de Roulottes & Nature, il a aussi fallu utiliser l’algorithme le plus rapide afin que le site s’affiche le plus vite possible.",
             ],
             "code": {
-                "titre": "Chiffrement de Hill · génération de la clé",
+                "titre": "Chiffrement de Hill - génération de la clé",
                 "lang": "python",
                 "texte": """from random import randint
 
@@ -133,19 +133,19 @@ cle_hill()""",
         "n": 3, "id": "administrer", "verbe": "Administrer", "titre": "Administrer des systèmes informatiques communicants complexes",
         "couleur": "c3",
         "but1": {
-            "contexte": "S1.03 · S2.03 · projet perso : montage d’un PC",
+            "contexte": "S1.03 - S2.03 - projet perso : montage d’un PC",
             "justification": [
                 "Grâce aux 2 SAÉ de la compétence 3 au cours des 2 derniers semestres, nous avons appris à installer une machine virtuelle et à la configurer afin de répondre à des exigences et des contraintes. Nous avons notamment utilisé le terminal de notre VM afin de configurer des applications avancées et de modifier des paramètres de l’OS.",
                 "En outre, la SAÉ 2.03 a permis la configuration de différents rôles et permissions pour les utilisateurs d’un serveur, tout en utilisant les fonctionnalités de base d’un système multi-utilisateurs, puisque nous étions 3 sur le même serveur.",
                 "Enfin, grâce aux SAÉ et au fait que j’ai monté un PC moi-même en février, j’ai pu comprendre au mieux l’utilité de chaque composant et savoir où les placer.",
             ],
             "traces": [
-                img("montage-pc", "Projet personnel · le PC que j’ai monté"),
+                img("montage-pc", "Projet personnel - le PC que j’ai monté"),
                 absent("Guides de la SAÉ (GR11, GR03)", "Guide de conception, d’installation des services réseaux et d’utilisation : déposés sur Mahara"),
             ],
         },
         "but2": {
-            "contexte": "R3.06 · TP iptables sous GNS3",
+            "contexte": "R3.06 - TP iptables sous GNS3",
             "justification": [
                 "Ce travail autour du TP iptables sous GNS3 m’a permis de renforcer mes compétences en administration des systèmes et des réseaux. J’ai appris à identifier les différents composants d’une architecture réseau (routeur, machines internes, machines externes) ainsi que leur rôle dans la communication. La configuration des interfaces, des routes et des règles de filtrage m’a aidé à mieux comprendre le fonctionnement d’un système communicant.",
                 "J’ai mis en place des règles de NAT, de redirection de ports et de filtrage, ce qui m’a permis de contrôler les accès aux services (HTTP, SSH) et de sécuriser les échanges entre les différentes machines. Même si certaines manipulations demandaient de la rigueur et plusieurs essais, j’ai réussi à appliquer les commandes nécessaires et à vérifier leur bon fonctionnement à l’aide de tests et de captures réseau. Cela justifie mon positionnement « en cours d’acquisition ».",
@@ -162,12 +162,12 @@ cle_hill()""",
         "n": 4, "id": "gerer", "verbe": "Gérer", "titre": "Gérer des données de l’information",
         "couleur": "c4",
         "but1": {
-            "contexte": "R2.06 · Exploitation d’une base de données · TD7",
+            "contexte": "R2.06 - Exploitation d’une base de données - TD7",
             "justification": [
                 "Ce TD7, qui avait pour but la création d’une BDD sur les ressources humaines d’une entreprise, m’a permis d’exprimer ma compétence dans la conception de bases de données relationnelles à partir d’un cahier des charges, puis de travailler sur ces données en les visualisant, notamment en créant des vues (VIEW) et des jointures (JOIN). Cela montre que je maîtrise à la fois la syntaxe SQL et la logique pour me déplacer dans la BDD et en extraire les données qui m’intéressent.",
             ],
             "enonce": {
-                "titre": "Règles de gestion · BDD ressources_humaines",
+                "titre": "Règles de gestion - BDD ressources_humaines",
                 "intro": "Les ressources humaines de l’entreprise ont besoin d’une nouvelle base de données pour gérer les salariés et leur organisation.",
                 "regles": [
                     "Un salarié est défini par un <b>nom</b> et un <b>salaire</b> (en €).",
@@ -184,13 +184,13 @@ cle_hill()""",
             "traces": [],
         },
         "but2": {
-            "contexte": "SAÉ 3.01 · base de données d’EcoGestUM",
+            "contexte": "SAÉ 3.01 - base de données d’EcoGestUM",
             "justification": [
                 "Cette partie de la SAÉ 3.01, qui avait pour but la création d’une BDD pour le site de gestion des déchets de l’université du Mans, m’a permis d’exprimer ma compétence dans la conception de bases de données relationnelles à partir d’un cahier des charges, puis de travailler sur ces données en les visualisant, notamment en créant des vues (VIEW), des jointures (JOIN), des procédures, des triggers… Cela montre que je maîtrise à la fois la syntaxe SQL et la logique pour me déplacer dans la BDD et en extraire les données qui m’intéressent.",
             ],
             "traces": [
-                img("mcd-ecogestum", "SQL · MCD d’EcoGestUM", large=True),
-                img("php-bdd", "PHP · utilisation de la BDD (requêtes préparées, variables d’environnement)"),
+                img("mcd-ecogestum", "SQL - MCD d’EcoGestUM", large=True),
+                img("php-bdd", "PHP - utilisation de la BDD (requêtes préparées, variables d’environnement)"),
             ],
         },
     },
@@ -198,19 +198,19 @@ cle_hill()""",
         "n": 5, "id": "conduire", "verbe": "Conduire", "titre": "Conduire un projet",
         "couleur": "c5",
         "but1": {
-            "contexte": "R2.10 · SAÉ 2.05",
+            "contexte": "R2.10 - SAÉ 2.05",
             "justification": [
                 "Les travaux réalisés en R2.10 et dans la SAÉ 2.05 m’ont permis de prendre en compte les besoins du client et de l’utilisateur final facilement et rapidement. Les différents dossiers de R2.10 et le cahier des charges que nous avons rédigé montrent une analyse des différents profils utilisateurs (étudiants, enseignants, visiteurs, entreprises…).",
                 "La SAÉ m’a permis de participer à l’utilisation d’outils tels que GANTT, PERT, QQOQCP, ISHIKAWA… Ces projets ont renforcé mes compétences en gestion de projet, que ce soit sur l’organisation au sein du groupe, la gestion du temps ou la répartition des tâches.",
             ],
             "traces": [
-                absent("Dossier de spécification", "Rioul · Foucher · déposé sur Mahara (.docx)"),
-                absent("Dossier d’analyse des besoins", "Rioul · Foucher · déposé sur Mahara (.docx)"),
+                absent("Dossier de spécification", "Rioul - Foucher - déposé sur Mahara (.docx)"),
+                absent("Dossier d’analyse des besoins", "Rioul - Foucher - déposé sur Mahara (.docx)"),
                 absent("Cahier des charges SAÉ 2.05", "Déposé sur Mahara (PDF, 5,9 Mo)"),
             ],
         },
         "but2": {
-            "contexte": "SAÉ 3.01 · stage chez IWAN",
+            "contexte": "SAÉ 3.01 - stage chez IWAN",
             "justification": [
                 "Grâce aux travaux réalisés lors de la SAÉ 3.01 et à mon stage de deuxième année chez IWAN, j’ai pu consolider l’ensemble de mes compétences en gestion et conduite de projet.",
                 "Durant la SAÉ 3.01, l’analyse initiale et la rédaction du cahier des charges nous ont permis d’identifier clairement les différents profils d’utilisateurs (étudiants, enseignants, visiteurs) et de traduire leurs attentes spécifiques. J’ai également participé à la mise en place d’outils de gestion de projet (ClickUp, Trello) pour organiser le travail en équipe, répartir les tâches et suivre l’avancement global du développement.",
@@ -218,8 +218,8 @@ cle_hill()""",
                 "Pour mener à bien ce projet, j’ai mis en œuvre une démarche de suivi itérative basée sur la méthode Agile. J’utilisais des listes de tâches structurées (via Notion) pour prioriser mes développements sous forme de « sprints ». Cette organisation m’a permis d’assurer un suivi rigoureux et de communiquer avec mes tuteurs. Lors des réunions avec le client, je pouvais repérer les demandes pas encore implémentées. Cette expérience a renforcé ma capacité à piloter un projet de bout en bout, de l’expression du besoin jusqu’à la livraison finale, dans un véritable contexte d’entreprise.",
             ],
             "traces": [
-                img("use-case-roulottes", "Use case diagram · analyse des besoins du site Roulottes & Nature"),
-                absent("Cahier des charges EcoGestUM", "109 pages · Marhadour, Hajadi, Rioul · septembre 2025"),
+                img("use-case-roulottes", "Use case diagram - analyse des besoins du site Roulottes & Nature"),
+                absent("Cahier des charges EcoGestUM", "109 pages - Marhadour, Hajadi, Rioul - septembre 2025"),
             ],
         },
     },
@@ -227,23 +227,23 @@ cle_hill()""",
         "n": 6, "id": "collaborer", "verbe": "Collaborer", "titre": "Collaborer au sein d’une équipe informatique",
         "couleur": "c6",
         "but1": {
-            "contexte": "SAÉ 2.06 · Organisation d’un travail d’équipe",
+            "contexte": "SAÉ 2.06 - Organisation d’un travail d’équipe",
             "justification": [
                 "Pendant ce projet, j’ai participé à l’organisation du travail en groupe. Dès le début, j’ai aidé à bien répartir les rôles pour que chaque groupe de 3 sache quoi faire. Nous avons beaucoup échangé au sein du TP afin de satisfaire au mieux les demandes de chacun, tout en utilisant les outils de gestion.",
             ],
             "traces": [
-                doc("synthese-sae-2-06", "Synthèse de la SAÉ 2.06", "PDF · 40 pages · groupe 12C"),
+                doc("synthese-sae-2-06", "Synthèse de la SAÉ 2.06", "PDF - 40 pages - groupe 12C"),
             ],
         },
         "but2": {
-            "contexte": "SAÉ 3.01 · ScrumLand · stage",
+            "contexte": "SAÉ 3.01 - ScrumLand - stage",
             "justification": [
                 "Pendant la SAÉ 3.01 et le projet ScrumLand, j’ai participé activement à l’organisation du travail en groupe. Dès le début, j’ai contribué à la répartition des rôles afin que chaque groupe de trois sache clairement ses missions. Nous avons échangé régulièrement au sein du TP pour coordonner notre travail et prendre en compte les besoins et idées de chacun en réalisant des sprints. Les outils de gestion (Excel, ClickUp) nous ont permis de suivre l’avancement et de mieux nous organiser tout au long du projet.",
                 "Mon stage m’a aussi permis de renforcer ma capacité à rendre compte de mon activité journalière en entreprise. Néanmoins, l’entreprise étant petite (2 personnes), il m’a été compliqué de saisir toute la diversité d’une organisation.",
             ],
             "traces": [
-                img("scrumland-kanban", "ScrumLand · management des SI", large=True),
-                doc("taches-sae-3-01", "SAÉ 3.01 · gestion des tâches", "PDF · 2 pages"),
+                img("scrumland-kanban", "ScrumLand - management des SI", large=True),
+                doc("taches-sae-3-01", "SAÉ 3.01 - gestion des tâches", "PDF - 2 pages"),
                 img("repartition-sae", "Répartition du travail de la SAÉ"),
                 lien("https://github.com/jaajjj/Mairie-ScrumLand", "Mairie-ScrumLand", "Code source sur GitHub"),
                 "RAPPORT_STAGE",
@@ -272,7 +272,7 @@ FILMS = [
 DOCUMENTAIRES = [
     ("Syrie", [
         ("La frontière turque, une zone de conflit intense qui touche les journalistes depuis le Printemps arabe de 2011", "https://www.youtube.com/watch?v=OPOWk6ymDlA"),
-        ("Raqqa · le Stade noir, les récits d’un torturé par le terrorisme", "https://www.youtube.com/watch?v=BVnAgEmczOQ"),
+        ("Raqqa - le Stade noir, les récits d’un torturé par le terrorisme", "https://www.youtube.com/watch?v=BVnAgEmczOQ"),
         ("Quels dangers encourent les journalistes de guerre dans ces zones de conflit, 2011-2021", "https://www.youtube.com/watch?v=OXfKbJ92Gzs"),
     ]),
     ("Afghanistan", [("Les talibans au pouvoir et ce que cela implique", "https://www.youtube.com/watch?v=aDyP7ja75rY")]),
@@ -284,23 +284,23 @@ DOCUMENTAIRES = [
         ("What Was on Bin Laden’s Hard Drive?", "https://www.youtube.com/watch?v=23yVLxPvRfY"),
     ]),
     ("Iran", [
-        ("Le virus le plus flippant de l’Histoire · l’Iran et le nucléaire (partie 1)", "https://www.youtube.com/watch?v=gXtp6C-3JKo"),
+        ("Le virus le plus flippant de l’Histoire - l’Iran et le nucléaire (partie 1)", "https://www.youtube.com/watch?v=gXtp6C-3JKo"),
         ("L’attaque informatique la plus sophistiquée de l’Histoire", "https://www.youtube.com/watch?v=WQBLPYToLME"),
         ("How the CIA destroyed Iran’s Nuclear Program", "https://www.youtube.com/watch?v=WyBlh8Tq6_Q"),
     ]),
-    ("Moyen-Orient", [("Les guerres au Moyen-Orient · un siècle de conflits résumé", "https://www.youtube.com/watch?v=neR6pIg_Kcw")]),
+    ("Moyen-Orient", [("Les guerres au Moyen-Orient - un siècle de conflits résumé", "https://www.youtube.com/watch?v=neR6pIg_Kcw")]),
 ]
 
 # Documents gardés hors ligne tant qu'Antoine n'a pas validé leur publication
 # (adresse personnelle, rapport de stage, sujet de TP). Mettre à True pour les publier.
 PUBLIER = {"TP6": True, "RAPPORT_STAGE": True, "LM": False}
 DOCS_PRIVES = {
-    "TP6": (doc("tp6-iptables-gns3", "TP6 · iptables sous GNS3", "PDF · 7 pages · mes réponses"),
-            absent("TP6 · iptables sous GNS3", "Compte rendu de 7 pages", "Sur demande")),
-    "RAPPORT_STAGE": (doc("rapport-stage-iwan", "Rapport de stage BUT2 · IWAN", "PDF · 35 pages"),
-                      absent("Rapport de stage BUT2 · IWAN", "Création d’un site web de gestion de séjours · 35 pages", "Sur demande")),
-    "LM": (doc("lettre-motivation-iwan", "Lettre de motivation · IWAN", "PDF · 1 page"),
-           absent("Lettre de motivation · IWAN", "Candidature spontanée, novembre 2025", "Sur demande")),
+    "TP6": (doc("tp6-iptables-gns3", "TP6 - iptables sous GNS3", "PDF - 7 pages - mes réponses"),
+            absent("TP6 - iptables sous GNS3", "Compte rendu de 7 pages", "Sur demande")),
+    "RAPPORT_STAGE": (doc("rapport-stage-iwan", "Rapport de stage BUT2 - IWAN", "PDF - 35 pages"),
+                      absent("Rapport de stage BUT2 - IWAN", "Création d’un site web de gestion de séjours - 35 pages", "Sur demande")),
+    "LM": (doc("lettre-motivation-iwan", "Lettre de motivation - IWAN", "PDF - 1 page"),
+           absent("Lettre de motivation - IWAN", "Candidature spontanée, novembre 2025", "Sur demande")),
 }
 
 
@@ -389,7 +389,7 @@ def rendu_competence_annee(c, annee, idx):
     return f"""<article class="comp {c["couleur"]}" id="{ident}">
 <header class="comp-tete">
 <span class="comp-n">{c["n"]}</span>
-<div><p class="comp-verbe">Compétence {c["n"]} · {e(c["verbe"])}</p><h3>{e(c["titre"])}</h3></div>
+<div><p class="comp-verbe">Compétence {c["n"]} - {e(c["verbe"])}</p><h3>{e(c["titre"])}</h3></div>
 <p class="comp-score"><b>{nb_acquis}/{len(acs)}</b> AC acquis</p>
 </header>
 <div class="annee">
@@ -412,7 +412,7 @@ ANNEES = [
 def rendu_but3():
     return """<div class="but3">
 <article class="carte c6">
-<p class="carte-sur">En cours · alternance</p>
+<p class="carte-sur">En cours - alternance</p>
 <h3>Troisième année chez VEZIM, à Rennes</h3>
 <p>Je suis développeur en alternance de septembre 2026 à août 2027. Les tableaux d’auto-évaluation et les traces de cette dernière année arriveront au fil des semestres 5 et 6, comme pour les deux premières années.</p>
 <ul class="puces">
@@ -436,7 +436,7 @@ def rendu_onglets():
             contenu = "\n".join(rendu_competence_annee(c, code, i) for i, c in enumerate(COMPETENCES))
         boutons.append(
             f'<button role="tab" id="onglet-{code}" aria-controls="panneau-{code}" aria-selected="{str(actif).lower()}" tabindex="{0 if actif else -1}" data-annee="{code}">'
-            f'<b>{nom}</b><span>{dates} · {score}</span></button>'
+            f'<b>{nom}</b><span>{dates} - {score}</span></button>'
         )
         panneaux.append(
             f'<div class="panneau" role="tabpanel" id="panneau-{code}" aria-labelledby="onglet-{code}" tabindex="0"{"" if actif else " hidden"}><div class="comps">{contenu}</div></div>'
@@ -467,7 +467,7 @@ def rendu_guitare():
     for date, oui, rem in guitare:
         ok = oui.lower().startswith("o")
         joues += ok
-        jours.append(f'<li class="{"oui" if ok else "non"}" title="{e(date)} · {e(rem or ("Session" if ok else "Pas de session"))}"><span>{e(date.split()[1])}</span></li>')
+        jours.append(f'<li class="{"oui" if ok else "non"}" title="{e(date)} - {e(rem or ("Session" if ok else "Pas de session"))}"><span>{e(date.split()[1])}</span></li>')
     return "".join(jours), joues, len(guitare)
 
 
@@ -480,9 +480,9 @@ def c7_grilles():
     g3 = grilles["but2"][6][0]["criteres"]
     g4 = grilles["but2"][7][0]["criteres"]
     return (
-        rendu_niveaux_c7("Mon auto-évaluation · comprendre l’anglais", g1, {(2, 0), (2, 1), (2, 2)}),
-        rendu_niveaux_c7("Mon auto-évaluation · suivre l’actualité", g3, {(1, 2), (2, 0), (2, 1)}),
-        rendu_niveaux_c7("Mon auto-évaluation · la guitare", g4, {(1, 3), (2, 0), (2, 1), (2, 3)}),
+        rendu_niveaux_c7("Mon auto-évaluation - comprendre l’anglais", g1, {(2, 0), (2, 1), (2, 2)}),
+        rendu_niveaux_c7("Mon auto-évaluation - suivre l’actualité", g3, {(1, 2), (2, 0), (2, 1)}),
+        rendu_niveaux_c7("Mon auto-évaluation - la guitare", g4, {(1, 3), (2, 0), (2, 1), (2, 3)}),
     )
 
 
@@ -505,14 +505,14 @@ def main():
 
     docs = tous_les_documents()
     extra_docs = [
-        (doc("culture-generale-conflits", "Culture générale · les conflits dans le monde", "PDF · 6 pages · S3"), "Culture"),
-        (doc("cv-antoine-rioul", "Mon CV", "PDF · 1 page · 2026"), "Profil"),
+        (doc("culture-generale-conflits", "Culture générale - les conflits dans le monde", "PDF - 6 pages - S3"), "Culture"),
+        (doc("cv-antoine-rioul", "Mon CV", "PDF - 1 page - 2026"), "Profil"),
     ]
     if PUBLIER["LM"]:
         extra_docs.append((DOCS_PRIVES["LM"][0], "Profil"))
     biblio = []
     for t, c in docs + extra_docs:
-        badge = f'<span class="badge {c["couleur"]}">C{c["n"]} · {e(c["verbe"])}</span>' if isinstance(c, dict) else f'<span class="badge c7">{e(c)}</span>'
+        badge = f'<span class="badge {c["couleur"]}">C{c["n"]} - {e(c["verbe"])}</span>' if isinstance(c, dict) else f'<span class="badge c7">{e(c)}</span>'
         biblio.append(f"""<a class="biblio-item" href="{t["href"]}" target="_blank" rel="noopener"><img src="{t["apercu"]}" alt="" loading="lazy">{badge}<b>{e(t["titre"])}</b><small>{e(t["info"])}</small></a>""")
     lettre = rendu_trace("LM")
 

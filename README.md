@@ -1,4 +1,4 @@
-# Portfolio BUT Informatique · Antoine Rioul
+# Portfolio BUT Informatique - Antoine Rioul
 
 Site : **https://rioulantoine-portfolio.github.io**
 

@@ -67,7 +67,6 @@ sup { font-size: .6em; }
   font-family: var(--mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-weight: 500;
 }
 .etiquette { color: var(--doux); display: inline-flex; align-items: center; gap: 8px; margin: 0 0 14px; }
-.point { width: 9px; height: 9px; border-radius: 50%; background: var(--c4); box-shadow: 0 0 0 4px var(--c4-l); }
 .petit { font-size: 13px; color: var(--doux); }
 
 /* ---------- boutons ---------- */
@@ -465,3 +464,13 @@ sup { font-size: .6em; }
   .tableau td:not(.choisi) { font-size: 12.5px; }
   .tableau td.choisi { box-shadow: inset 4px 0 0 var(--encre); }
 }
+
+/* ---------- étapes de l'alternance ---------- */
+.etapes { list-style: none; margin: 0 0 26px; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; counter-reset: e; }
+.etapes li { position: relative; background: var(--cl); border: 2px solid var(--encre); border-radius: var(--r); padding: 20px; box-shadow: 5px 5px 0 var(--c); }
+.etapes li:not(:last-child)::after { content: "→"; position: absolute; right: -17px; top: 28px; font: 900 20px var(--titre); color: var(--encre); z-index: 2; }
+.etape-n { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 12px; background: var(--c); border: 2px solid var(--encre); font: 900 20px var(--titre); color: var(--encre); margin-bottom: 14px; }
+.etapes b { display: block; font-family: var(--titre); font-weight: 800; text-transform: uppercase; letter-spacing: -.02em; font-size: 17px; color: var(--encre); margin-bottom: 6px; }
+.etapes p { font-size: 14.5px; margin: 0; }
+@media (max-width: 900px) { .etapes { grid-template-columns: 1fr 1fr; } .etapes li::after { display: none; } }
+@media (max-width: 520px) { .etapes { grid-template-columns: 1fr; } }
