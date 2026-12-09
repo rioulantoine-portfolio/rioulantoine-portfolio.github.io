@@ -1,54 +1,317 @@
 [
- {"n": 1, "id": "realiser-but3", "verbe": "Réaliser", "couleur": "c1",
+ {
+  "n": 1,
+  "id": "realiser-but3",
+  "verbe": "Réaliser",
+  "couleur": "c1",
   "titre": "Adapter des applications sur un ensemble de supports",
   "acs": [
-   {"label": "AC31.01 Choisir et implémenter les architectures adaptées", "criteres": [
-     ["Architecture imposée sans réflexion", "Tout le code dans une seule couche", "Aucun schéma d'architecture"],
-     ["Architecture en couches (MVC) appliquée mais peu justifiée", "Choix du framework par habitude", "Schéma d'architecture partiel"],
-     ["Comparaison de plusieurs architectures selon le support (web, mobile, API)", "Choix justifié et documenté", "Séparation claire des responsabilités"]]},
-   {"label": "AC31.02 Faire évoluer une application existante", "criteres": [
-     ["Difficulté à comprendre un code que je n'ai pas écrit", "Ajouts qui cassent l'existant", "Documentation existante non lue"],
-     ["Ajout de fonctionnalités en suivant le code existant", "Régressions repérées tardivement", "Refactorisation ponctuelle"],
-     ["Analyse du code existant avant de le modifier", "Évolutions sans régression, validées par des tests", "Refactorisation et documentation mises à jour"]]},
-   {"label": "AC31.03 Intégrer des solutions dans un environnement de production", "criteres": [
-     ["Application qui ne fonctionne qu'en local", "Déploiement manuel non documenté", "Pas de distinction entre développement et production"],
-     ["Déploiement réussi avec Docker mais procédure manuelle", "Configuration par environnement partielle", "Secrets parfois écrits dans le code"],
-     ["Déploiement automatisé (intégration et déploiement continus)", "Profils dev et prod, secrets gérés hors du code", "Application stable et surveillée en production"]]}
-  ]},
- {"n": 2, "id": "optimiser-but3", "verbe": "Optimiser", "couleur": "c2",
+   {
+    "label": "AC31.01 Choisir et implémenter les architectures adaptées",
+    "criteres": [
+     [
+      "Architecture imposée sans réflexion",
+      "Tout le code dans une seule couche",
+      "Aucun schéma d'architecture"
+     ],
+     [
+      "Architecture en couches (MVC) appliquée mais peu justifiée",
+      "Choix du framework par habitude",
+      "Schéma d'architecture partiel"
+     ],
+     [
+      "Comparaison de plusieurs architectures selon le support (web, mobile, API)",
+      "Choix justifié et documenté",
+      "Séparation claire des responsabilités"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC31.02 Faire évoluer une application existante",
+    "criteres": [
+     [
+      "Difficulté à comprendre un code que je n'ai pas écrit",
+      "Ajouts qui cassent l'existant",
+      "Documentation existante non lue"
+     ],
+     [
+      "Ajout de fonctionnalités en suivant le code existant",
+      "Régressions repérées tardivement",
+      "Refactorisation ponctuelle"
+     ],
+     [
+      "Analyse du code existant avant de le modifier",
+      "Évolutions sans régression, validées par des tests",
+      "Refactorisation et documentation mises à jour"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC31.03 Intégrer des solutions dans un environnement de production",
+    "criteres": [
+     [
+      "Application qui ne fonctionne qu'en local",
+      "Déploiement manuel non documenté",
+      "Pas de distinction entre développement et production"
+     ],
+     [
+      "Déploiement réussi avec Docker mais procédure manuelle",
+      "Configuration par environnement partielle",
+      "Secrets parfois écrits dans le code"
+     ],
+     [
+      "Déploiement automatisé (intégration et déploiement continus)",
+      "Profils dev et prod, secrets gérés hors du code",
+      "Application stable et surveillée en production"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  "contexte": "SAÉ 5.Real.01 AI Game Master - alternance chez VEZIM",
+  "justification": [
+   "Au semestre 5, j’ai travaillé sur deux terrains : le projet AI Game Master, en équipe de quatre, et mes missions d’alternance chez VEZIM.",
+   "Pour AI Game Master, nous avons choisi une architecture en monorepo : un paquet partagé pour les types et les événements WebSocket, une API NestJS découpée en modules et un front React. Ce choix évite de dupliquer les types entre le front et le back, et permet de faire évoluer chaque partie séparément. Toute la pile se lance avec Docker Compose, et une intégration continue GitHub Actions vérifie le lint, les tests et le build à chaque envoi.",
+   "Chez VEZIM, j’ai fait évoluer des outils déjà en service. J’ai migré l’ancien outil de tickets vers le Redmine de l’entreprise, déjà en production, sans perdre l’historique ni les numéros. J’ai aussi fait évoluer la protection d’un service existant, sans jamais la rendre moins sûre qu’avant. Chaque mise en production a d’abord été répétée sur mon poste avec un contrôle automatique, puis déployée sur l’infrastructure de l’entreprise."
+  ],
+  "traces": [
+   {
+    "type": "img",
+    "src": "assets/img/but3/ai-gm-accueil.webp",
+    "legende": "AI Game Master - page d’accueil",
+    "large": true
+   },
+   {
+    "type": "img",
+    "src": "assets/img/but3/ai-gm-architecture.webp",
+    "legende": "AI Game Master - architecture du monorepo",
+    "large": false
+   },
+   {
+    "type": "img",
+    "src": "assets/img/but3/ai-gm-ci.webp",
+    "legende": "AI Game Master - intégration continue (lint, tests, build)",
+    "large": false
+   },
+   {
+    "type": "img",
+    "src": "assets/img/but3/migration-redmine.webp",
+    "legende": "VEZIM - migration de l’outil de tickets vers Redmine",
+    "large": true
+   }
+  ]
+ },
+ {
+  "n": 2,
+  "id": "optimiser-but3",
+  "verbe": "Optimiser",
+  "couleur": "c2",
   "titre": "Analyser et optimiser des applications",
   "acs": [
-   {"label": "AC32.01 Anticiper les résultats de diverses métriques (temps d'exécution, occupation mémoire, montée en charge)", "criteres": [
-     ["Aucune mesure des performances", "Lenteurs découvertes par les utilisateurs", "Montée en charge jamais envisagée"],
-     ["Mesures ponctuelles du temps d'exécution", "Complexité estimée sans vérification", "Montée en charge évoquée mais non testée"],
-     ["Estimation du temps, de la mémoire et de la charge avant de coder", "Mesures qui confirment ou corrigent l'estimation", "Tests de charge réalisés et documentés"]]},
-   {"label": "AC32.02 Profiler, analyser et justifier le comportement d'un code existant", "criteres": [
-     ["Optimisations « au hasard »", "Aucun outil de profilage", "Comportement du code non expliqué"],
-     ["Utilisation basique d'un profileur ou des outils du navigateur", "Points lents repérés sans analyse complète", "Corrections partiellement justifiées"],
-     ["Profilage méthodique (processeur, mémoire, requêtes)", "Goulots d'étranglement identifiés et expliqués", "Gains mesurés avant et après"]]},
-   {"label": "AC32.03 Choisir et utiliser des bibliothèques et méthodes dédiées au domaine d'application", "criteres": [
-     ["Bibliothèque choisie sans comparaison", "Mauvaise utilisation de son API", "Réinvention de ce qui existe déjà"],
-     ["Bibliothèque adaptée mais choix peu argumenté", "Utilisation correcte des fonctions principales", "Documentation lue en partie"],
-     ["Comparaison de plusieurs bibliothèques (maintenance, licence, performances)", "Intégration propre et maîtrisée", "Choix justifié selon le domaine (IA, jeux, multimédia...)"]]}
-  ]},
- {"n": 6, "id": "collaborer-but3", "verbe": "Collaborer", "couleur": "c6",
+   {
+    "label": "AC32.01 Anticiper les résultats de diverses métriques (temps d'exécution, occupation mémoire, montée en charge)",
+    "criteres": [
+     [
+      "Aucune mesure des performances",
+      "Lenteurs découvertes par les utilisateurs",
+      "Montée en charge jamais envisagée"
+     ],
+     [
+      "Mesures ponctuelles du temps d'exécution",
+      "Complexité estimée sans vérification",
+      "Montée en charge évoquée mais non testée"
+     ],
+     [
+      "Estimation du temps, de la mémoire et de la charge avant de coder",
+      "Mesures qui confirment ou corrigent l'estimation",
+      "Tests de charge réalisés et documentés"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC32.02 Profiler, analyser et justifier le comportement d'un code existant",
+    "criteres": [
+     [
+      "Optimisations « au hasard »",
+      "Aucun outil de profilage",
+      "Comportement du code non expliqué"
+     ],
+     [
+      "Utilisation basique d'un profileur ou des outils du navigateur",
+      "Points lents repérés sans analyse complète",
+      "Corrections partiellement justifiées"
+     ],
+     [
+      "Profilage méthodique (processeur, mémoire, requêtes)",
+      "Goulots d'étranglement identifiés et expliqués",
+      "Gains mesurés avant et après"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC32.03 Choisir et utiliser des bibliothèques et méthodes dédiées au domaine d'application",
+    "criteres": [
+     [
+      "Bibliothèque choisie sans comparaison",
+      "Mauvaise utilisation de son API",
+      "Réinvention de ce qui existe déjà"
+     ],
+     [
+      "Bibliothèque adaptée mais choix peu argumenté",
+      "Utilisation correcte des fonctions principales",
+      "Documentation lue en partie"
+     ],
+     [
+      "Comparaison de plusieurs bibliothèques (maintenance, licence, performances)",
+      "Intégration propre et maîtrisée",
+      "Choix justifié selon le domaine (IA, jeux, multimédia...)"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  "contexte": "R5.07 et qualité de développement - AI Game Master - VEZIM",
+  "justification": [
+   "Pour anticiper les performances, j’ai mis en place des seuils de qualité automatiques dans le projet de qualité de développement (Lighthouse CI : performance, accessibilité, bonnes pratiques et SEO). Dans la ressource R5.07, j’ai réalisé des tests de charge avec JMeter pour mesurer le comportement d’une application quand le nombre d’utilisateurs augmente.",
+   "Chez VEZIM, avant de modifier la protection d’un service, j’ai analysé le comportement de la configuration existante : elle ne comptait que les échecs de connexion et bannissait donc des clients légitimes. J’ai justifié une nouvelle règle fondée sur la réputation des adresses IP, et conçu un démon léger (un fichier en mémoire par adresse, un test d’environ 1 ms) pour ne pas ralentir le serveur.",
+   "Dans AI Game Master, j’ai choisi des bibliothèques dédiées à l’intelligence artificielle : des fournisseurs de modèles de langage interchangeables (Ollama en local, API compatibles OpenAI), avec des garde-fous, une narration en streaming et un résumé glissant de l’histoire, chacun couvert par des tests."
+  ],
+  "traces": [
+   {
+    "type": "img",
+    "src": "assets/img/but3/lighthouse-seuils.webp",
+    "legende": "Qualité de développement - seuils Lighthouse CI",
+    "large": false
+   },
+   {
+    "type": "absent",
+    "titre": "Tests de charge JMeter",
+    "info": "R5.07 - capture à ajouter",
+    "label": "À venir"
+   },
+   {
+    "type": "img",
+    "src": "assets/img/but3/fail2ban-reputation.webp",
+    "legende": "VEZIM - analyse et nouvelle règle de bannissement",
+    "large": true
+   },
+   {
+    "type": "img",
+    "src": "assets/img/but3/ai-gm-module-ia.webp",
+    "legende": "AI Game Master - module IA et fournisseurs de modèles",
+    "large": true
+   }
+  ]
+ },
+ {
+  "n": 6,
+  "id": "collaborer-but3",
+  "verbe": "Collaborer",
+  "couleur": "c6",
   "titre": "Manager une équipe informatique",
   "acs": [
-   {"label": "AC36.01 Organiser et partager une veille technologique et informationnelle", "criteres": [
-     ["Pas de veille régulière", "Sources non vérifiées", "Rien n'est partagé avec l'équipe"],
-     ["Veille ponctuelle sur quelques sources", "Notes personnelles peu organisées", "Partage occasionnel"],
-     ["Veille régulière et outillée (flux RSS, newsletters, sites spécialisés)", "Sources fiables et classées", "Synthèses partagées avec l'équipe"]]},
-   {"label": "AC36.02 Identifier les enjeux de l'économie de l'innovation numérique", "criteres": [
-     ["Aucun lien fait entre technique et économie", "Modèles économiques inconnus", "Innovation vue seulement sous l'angle technique"],
-     ["Quelques modèles économiques identifiés (SaaS, open source...)", "Enjeux évoqués sans analyse", "Lien partiel avec les projets réalisés"],
-     ["Analyse des modèles économiques et de la concurrence", "Prise en compte des coûts et de la durabilité", "Enjeux reliés aux choix de mon entreprise"]]},
-   {"label": "AC36.03 Guider la conduite du changement informatique au sein d'une organisation", "criteres": [
-     ["Changement imposé sans explication", "Utilisateurs non accompagnés", "Résistances ignorées"],
-     ["Communication sur le changement, mais tardive", "Documentation utilisateur partielle", "Retours des utilisateurs peu pris en compte"],
-     ["Plan d'accompagnement (formation, documentation, communication)", "Utilisateurs impliqués dès le début", "Résistances anticipées et traitées"]]},
-   {"label": "AC36.04 Accompagner le management de projet informatique", "criteres": [
-     ["Pas de participation au suivi du projet", "Rôle dans l'équipe flou", "Problèmes non remontés"],
-     ["Participation aux réunions et au suivi", "Prise d'initiative ponctuelle", "Indicateurs suivis sans être analysés"],
-     ["Appui au chef de projet (planning, risques, indicateurs)", "Animation de points d'équipe ou de sprints", "Décisions argumentées et communiquées"]]}
-  ]}
+   {
+    "label": "AC36.01 Organiser et partager une veille technologique et informationnelle",
+    "criteres": [
+     [
+      "Pas de veille régulière",
+      "Sources non vérifiées",
+      "Rien n'est partagé avec l'équipe"
+     ],
+     [
+      "Veille ponctuelle sur quelques sources",
+      "Notes personnelles peu organisées",
+      "Partage occasionnel"
+     ],
+     [
+      "Veille régulière et outillée (flux RSS, newsletters, sites spécialisés)",
+      "Sources fiables et classées",
+      "Synthèses partagées avec l'équipe"
+     ]
+    ],
+    "niveau": "ec"
+   },
+   {
+    "label": "AC36.02 Identifier les enjeux de l'économie de l'innovation numérique",
+    "criteres": [
+     [
+      "Aucun lien fait entre technique et économie",
+      "Modèles économiques inconnus",
+      "Innovation vue seulement sous l'angle technique"
+     ],
+     [
+      "Quelques modèles économiques identifiés (SaaS, open source...)",
+      "Enjeux évoqués sans analyse",
+      "Lien partiel avec les projets réalisés"
+     ],
+     [
+      "Analyse des modèles économiques et de la concurrence",
+      "Prise en compte des coûts et de la durabilité",
+      "Enjeux reliés aux choix de mon entreprise"
+     ]
+    ],
+    "niveau": "ec"
+   },
+   {
+    "label": "AC36.03 Guider la conduite du changement informatique au sein d'une organisation",
+    "criteres": [
+     [
+      "Changement imposé sans explication",
+      "Utilisateurs non accompagnés",
+      "Résistances ignorées"
+     ],
+     [
+      "Communication sur le changement, mais tardive",
+      "Documentation utilisateur partielle",
+      "Retours des utilisateurs peu pris en compte"
+     ],
+     [
+      "Plan d'accompagnement (formation, documentation, communication)",
+      "Utilisateurs impliqués dès le début",
+      "Résistances anticipées et traitées"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC36.04 Accompagner le management de projet informatique",
+    "criteres": [
+     [
+      "Pas de participation au suivi du projet",
+      "Rôle dans l'équipe flou",
+      "Problèmes non remontés"
+     ],
+     [
+      "Participation aux réunions et au suivi",
+      "Prise d'initiative ponctuelle",
+      "Indicateurs suivis sans être analysés"
+     ],
+     [
+      "Appui au chef de projet (planning, risques, indicateurs)",
+      "Animation de points d'équipe ou de sprints",
+      "Décisions argumentées et communiquées"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  "contexte": "AI Game Master - alternance chez VEZIM",
+  "justification": [
+   "Dans AI Game Master, nous avons organisé le travail avec un kanban découpé en epics. Chaque tâche a une priorité (Must ou Should) et ses dépendances, ce qui nous a permis de répartir le travail entre les quatre membres de l’équipe et de suivre l’avancement.",
+   "Chez VEZIM, la migration vers Redmine changeait l’outil de tous les jours de l’équipe. J’ai préservé ses habitudes (mêmes numéros de tickets, anciens liens redirigés), j’ai documenté la procédure et j’ai expliqué les changements aux utilisateurs.",
+   "Pour la veille et les enjeux économiques de l’innovation, je me positionne en cours : je m’informe régulièrement, mais je n’ai pas encore de veille organisée et partagée avec l’équipe."
+  ],
+  "traces": [
+   {
+    "type": "img",
+    "src": "assets/img/but3/ai-gm-kanban.webp",
+    "legende": "AI Game Master - kanban du projet",
+    "large": true
+   }
+  ]
+ }
 ]

@@ -474,3 +474,4 @@ sup { font-size: .6em; }
 .etapes p { font-size: 14.5px; margin: 0; }
 @media (max-width: 900px) { .etapes { grid-template-columns: 1fr 1fr; } .etapes li::after { display: none; } }
 @media (max-width: 520px) { .etapes { grid-template-columns: 1fr; } }
+.zoom img[src*="/but3/"]:not([src*="accueil"]) { object-fit: contain; object-position: center; background: #F3EFE6; padding: 6px; }

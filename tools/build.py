@@ -413,19 +413,22 @@ ANNEES = [
 
 
 def rendu_competence_s5(c):
-    for ac in c["acs"]:
-        ac.setdefault("niveau", None)
+    acs = c["acs"]
+    nb_acquis = sum(1 for x in acs if x.get("niveau") == "a")
+    paras = "".join(f"<p>{e(p)}</p>" for p in c["justification"])
+    traces = "".join(rendu_trace(t) for t in c["traces"])
     return f"""<article class="comp {c["couleur"]}" id="{c["id"]}">
 <header class="comp-tete">
 <span class="comp-n">{c["n"]}</span>
 <div><p class="comp-verbe">Compétence {c["n"]} - {e(c["verbe"])} - niveau 3</p><h3>{e(c["titre"])}</h3></div>
-<p class="comp-score"><b>{len(c["acs"])} AC</b> à évaluer</p>
+<p class="comp-score"><b>{nb_acquis}/{len(acs)}</b> AC acquis</p>
 </header>
 <div class="annee">
-<p class="annee-contexte"><span>Semestre 5</span>SAÉ 5.Real.01 Développement avancé - alternance chez VEZIM</p>
-<h4>Mon auto-évaluation <small>positionnement en cours, rien n’est encore coché</small></h4>
-{rendu_tableau(c["acs"])}
-<div class="traces"><h4>Traces</h4><div class="traces-grille">{rendu_trace(absent("Justification et traces", "À ajouter au point d’étape du semestre 5", "À venir"))}</div></div>
+<p class="annee-contexte"><span>Semestre 5</span>{e(c["contexte"])}</p>
+<h4>Mon auto-évaluation</h4>
+{rendu_tableau(acs)}
+<div class="justif"><h4>Ma justification</h4><div class="justif-texte">{paras}</div></div>
+<div class="traces"><h4>Traces</h4><div class="traces-grille">{traces}</div></div>
 </div>
 </article>"""
 
@@ -436,7 +439,7 @@ def rendu_but3():
 <article class="carte c6">
 <p class="carte-sur">En cours - alternance</p>
 <h3>Troisième année chez VEZIM, à Rennes</h3>
-<p>Je suis développeur en alternance de septembre 2026 à août 2027, en parcours A : réalisation d’applications (conception, développement, validation). Au semestre 5, trois compétences sont travaillées au niveau 3 : Réaliser, Optimiser et Collaborer. Mes positionnements et mes traces arriveront au point d’étape du semestre.</p>
+<p>Je suis développeur en alternance de septembre 2026 à août 2027, en parcours A : réalisation d’applications (conception, développement, validation). Au semestre 5, trois compétences sont travaillées au niveau 3 : Réaliser, Optimiser et Collaborer. Voici mon positionnement au point d’étape du semestre 5.</p>
 <ul class="puces">
 <li><b>Semestre 5</b> : mise à jour de mon profil technique avec l’expérience d’alternance, et une infographie sur la recherche.</li>
 <li><b>Semestre 6</b> : un CV entièrement par compétences et une infographie sur mes ambitions professionnelles (métier, structure, domaine).</li>
@@ -452,7 +455,8 @@ def rendu_onglets():
     for code, nom, dates in ANNEES:
         actif = code == "but2"
         if code == "but3":
-            score, contenu = "S5 à évaluer", rendu_but3()
+            acs5 = [x for c in but3_s5 for x in c["acs"]]
+            score, contenu = f'S5 {sum(1 for x in acs5 if x["niveau"] == "a")}/{len(acs5)} AC acquis', rendu_but3()
         else:
             tous = [x for t in grilles[code][:6] for x in t]
             score = f'{sum(1 for x in tous if x["niveau"] == "a")}/{len(tous)} AC acquis'
