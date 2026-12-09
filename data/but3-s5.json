@@ -1,0 +1,54 @@
+[
+ {"n": 1, "id": "realiser-but3", "verbe": "Réaliser", "couleur": "c1",
+  "titre": "Adapter des applications sur un ensemble de supports",
+  "acs": [
+   {"label": "AC31.01 Choisir et implémenter les architectures adaptées", "criteres": [
+     ["Architecture imposée sans réflexion", "Tout le code dans une seule couche", "Aucun schéma d'architecture"],
+     ["Architecture en couches (MVC) appliquée mais peu justifiée", "Choix du framework par habitude", "Schéma d'architecture partiel"],
+     ["Comparaison de plusieurs architectures selon le support (web, mobile, API)", "Choix justifié et documenté", "Séparation claire des responsabilités"]]},
+   {"label": "AC31.02 Faire évoluer une application existante", "criteres": [
+     ["Difficulté à comprendre un code que je n'ai pas écrit", "Ajouts qui cassent l'existant", "Documentation existante non lue"],
+     ["Ajout de fonctionnalités en suivant le code existant", "Régressions repérées tardivement", "Refactorisation ponctuelle"],
+     ["Analyse du code existant avant de le modifier", "Évolutions sans régression, validées par des tests", "Refactorisation et documentation mises à jour"]]},
+   {"label": "AC31.03 Intégrer des solutions dans un environnement de production", "criteres": [
+     ["Application qui ne fonctionne qu'en local", "Déploiement manuel non documenté", "Pas de distinction entre développement et production"],
+     ["Déploiement réussi avec Docker mais procédure manuelle", "Configuration par environnement partielle", "Secrets parfois écrits dans le code"],
+     ["Déploiement automatisé (intégration et déploiement continus)", "Profils dev et prod, secrets gérés hors du code", "Application stable et surveillée en production"]]}
+  ]},
+ {"n": 2, "id": "optimiser-but3", "verbe": "Optimiser", "couleur": "c2",
+  "titre": "Analyser et optimiser des applications",
+  "acs": [
+   {"label": "AC32.01 Anticiper les résultats de diverses métriques (temps d'exécution, occupation mémoire, montée en charge)", "criteres": [
+     ["Aucune mesure des performances", "Lenteurs découvertes par les utilisateurs", "Montée en charge jamais envisagée"],
+     ["Mesures ponctuelles du temps d'exécution", "Complexité estimée sans vérification", "Montée en charge évoquée mais non testée"],
+     ["Estimation du temps, de la mémoire et de la charge avant de coder", "Mesures qui confirment ou corrigent l'estimation", "Tests de charge réalisés et documentés"]]},
+   {"label": "AC32.02 Profiler, analyser et justifier le comportement d'un code existant", "criteres": [
+     ["Optimisations « au hasard »", "Aucun outil de profilage", "Comportement du code non expliqué"],
+     ["Utilisation basique d'un profileur ou des outils du navigateur", "Points lents repérés sans analyse complète", "Corrections partiellement justifiées"],
+     ["Profilage méthodique (processeur, mémoire, requêtes)", "Goulots d'étranglement identifiés et expliqués", "Gains mesurés avant et après"]]},
+   {"label": "AC32.03 Choisir et utiliser des bibliothèques et méthodes dédiées au domaine d'application", "criteres": [
+     ["Bibliothèque choisie sans comparaison", "Mauvaise utilisation de son API", "Réinvention de ce qui existe déjà"],
+     ["Bibliothèque adaptée mais choix peu argumenté", "Utilisation correcte des fonctions principales", "Documentation lue en partie"],
+     ["Comparaison de plusieurs bibliothèques (maintenance, licence, performances)", "Intégration propre et maîtrisée", "Choix justifié selon le domaine (IA, jeux, multimédia...)"]]}
+  ]},
+ {"n": 6, "id": "collaborer-but3", "verbe": "Collaborer", "couleur": "c6",
+  "titre": "Manager une équipe informatique",
+  "acs": [
+   {"label": "AC36.01 Organiser et partager une veille technologique et informationnelle", "criteres": [
+     ["Pas de veille régulière", "Sources non vérifiées", "Rien n'est partagé avec l'équipe"],
+     ["Veille ponctuelle sur quelques sources", "Notes personnelles peu organisées", "Partage occasionnel"],
+     ["Veille régulière et outillée (flux RSS, newsletters, sites spécialisés)", "Sources fiables et classées", "Synthèses partagées avec l'équipe"]]},
+   {"label": "AC36.02 Identifier les enjeux de l'économie de l'innovation numérique", "criteres": [
+     ["Aucun lien fait entre technique et économie", "Modèles économiques inconnus", "Innovation vue seulement sous l'angle technique"],
+     ["Quelques modèles économiques identifiés (SaaS, open source...)", "Enjeux évoqués sans analyse", "Lien partiel avec les projets réalisés"],
+     ["Analyse des modèles économiques et de la concurrence", "Prise en compte des coûts et de la durabilité", "Enjeux reliés aux choix de mon entreprise"]]},
+   {"label": "AC36.03 Guider la conduite du changement informatique au sein d'une organisation", "criteres": [
+     ["Changement imposé sans explication", "Utilisateurs non accompagnés", "Résistances ignorées"],
+     ["Communication sur le changement, mais tardive", "Documentation utilisateur partielle", "Retours des utilisateurs peu pris en compte"],
+     ["Plan d'accompagnement (formation, documentation, communication)", "Utilisateurs impliqués dès le début", "Résistances anticipées et traitées"]]},
+   {"label": "AC36.04 Accompagner le management de projet informatique", "criteres": [
+     ["Pas de participation au suivi du projet", "Rôle dans l'équipe flou", "Problèmes non remontés"],
+     ["Participation aux réunions et au suivi", "Prise d'initiative ponctuelle", "Indicateurs suivis sans être analysés"],
+     ["Appui au chef de projet (planning, risques, indicateurs)", "Animation de points d'équipe ou de sprints", "Décisions argumentées et communiquées"]]}
+  ]}
+]

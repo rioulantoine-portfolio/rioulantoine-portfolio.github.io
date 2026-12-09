@@ -26,6 +26,9 @@ NIVEAUX = {
 
 grilles = json.loads((DATA / "grilles.json").read_text(encoding="utf-8"))
 guitare = json.loads((DATA / "guitare.json").read_text(encoding="utf-8"))
+# Semestre 5, parcours A (Réalisation d'applications) : grilles écrites à partir du référentiel,
+# niveau laissé vide tant qu'Antoine ne s'est pas positionné.
+but3_s5 = json.loads((DATA / "but3-s5.json").read_text(encoding="utf-8"))
 
 # Corrections de lecture : dans Mahara, ces lignes surlignaient des critères
 # dans deux colonnes à la fois (positionnement entre deux niveaux).
@@ -409,19 +412,39 @@ ANNEES = [
 ]
 
 
+def rendu_competence_s5(c):
+    for ac in c["acs"]:
+        ac.setdefault("niveau", None)
+    return f"""<article class="comp {c["couleur"]}" id="{c["id"]}">
+<header class="comp-tete">
+<span class="comp-n">{c["n"]}</span>
+<div><p class="comp-verbe">Compétence {c["n"]} - {e(c["verbe"])} - niveau 3</p><h3>{e(c["titre"])}</h3></div>
+<p class="comp-score"><b>{len(c["acs"])} AC</b> à évaluer</p>
+</header>
+<div class="annee">
+<p class="annee-contexte"><span>Semestre 5</span>SAÉ 5.Real.01 Développement avancé - alternance chez VEZIM</p>
+<h4>Mon auto-évaluation <small>positionnement en cours, rien n’est encore coché</small></h4>
+{rendu_tableau(c["acs"])}
+<div class="traces"><h4>Traces</h4><div class="traces-grille">{rendu_trace(absent("Justification et traces", "À ajouter au point d’étape du semestre 5", "À venir"))}</div></div>
+</div>
+</article>"""
+
+
 def rendu_but3():
-    return """<div class="but3">
+    cartes = "\n".join(rendu_competence_s5(c) for c in but3_s5)
+    return f"""<div class="but3">
 <article class="carte c6">
 <p class="carte-sur">En cours - alternance</p>
 <h3>Troisième année chez VEZIM, à Rennes</h3>
-<p>Je suis développeur en alternance de septembre 2026 à août 2027. Les tableaux d’auto-évaluation et les traces de cette dernière année arriveront au fil des semestres 5 et 6, comme pour les deux premières années.</p>
+<p>Je suis développeur en alternance de septembre 2026 à août 2027, en parcours A : réalisation d’applications (conception, développement, validation). Au semestre 5, trois compétences sont travaillées au niveau 3 : Réaliser, Optimiser et Collaborer. Mes positionnements et mes traces arriveront au point d’étape du semestre.</p>
 <ul class="puces">
 <li><b>Semestre 5</b> : mise à jour de mon profil technique avec l’expérience d’alternance, et une infographie sur la recherche.</li>
 <li><b>Semestre 6</b> : un CV entièrement par compétences et une infographie sur mes ambitions professionnelles (métier, structure, domaine).</li>
 <li><b>Projet de groupe</b> : AI Game Master, un jeu de rôle multijoueur mené par une IA (React, NestJS, Prisma, PostgreSQL), en équipe de quatre.</li>
 </ul>
 </article>
-</div>"""
+</div>
+{cartes}"""
 
 
 def rendu_onglets():
@@ -429,7 +452,7 @@ def rendu_onglets():
     for code, nom, dates in ANNEES:
         actif = code == "but2"
         if code == "but3":
-            score, contenu = "en cours", rendu_but3()
+            score, contenu = "S5 à évaluer", rendu_but3()
         else:
             tous = [x for t in grilles[code][:6] for x in t]
             score = f'{sum(1 for x in tous if x["niveau"] == "a")}/{len(tous)} AC acquis'
