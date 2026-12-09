@@ -373,7 +373,8 @@ def rendu_trace(t):
         return f"""<a class="trace trace-doc" href="{t["href"]}" target="_blank" rel="noopener"><img src="{t["apercu"]}" alt="" loading="lazy"><span><b>{e(t["titre"])}</b><small>{e(t["info"])}</small></span><em>PDF ↗</em></a>"""
     if t["type"] == "lien":
         return f"""<a class="trace trace-lien" href="{e(t["href"])}" target="_blank" rel="noopener"><span><b>{e(t["titre"])}</b><small>{e(t["info"])}</small></span><em>↗</em></a>"""
-    return f"""<div class="trace trace-absent"><span><i class="trace-label">{e(t["label"])}</i><b>{e(t["titre"])}</b><small>{e(t["info"])}</small></span></div>"""
+    # Un document non publié n'apparaît pas du tout sur le site.
+    return ""
 
 
 def rendu_competence_annee(c, annee, idx):
