@@ -188,10 +188,10 @@
     "large": false
    },
    {
-    "type": "absent",
-    "titre": "Tests de charge JMeter",
-    "info": "R5.07 - capture à ajouter",
-    "label": "À venir"
+    "type": "img",
+    "src": "assets/img/but3/jmeter-interface.webp",
+    "legende": "R5.07 - JMeter, plan de test de charge (groupe d'utilisateurs simultanés)",
+    "large": false
    },
    {
     "type": "img",
