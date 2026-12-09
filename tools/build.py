@@ -321,26 +321,45 @@ def rendu_niveau(code):
     return f'<span class="niv niv-{code}" title="{e(nom)}"><span class="niv-segs" aria-hidden="true">{segs}</span><span class="niv-txt">{e(nom)}</span></span>'
 
 
-def rendu_ac(ac):
-    label = ac["label"] or ""
-    code, _, reste = label.replace("AC ", "AC").partition(" ")
-    reste = reste.lstrip(":–- ").strip()
+def separer_ac(label):
+    """'AC1 – Élaborer…' -> ('AC1', 'Élaborer…')"""
+    label = (label or "").replace("AC ", "AC")
+    code, _, reste = label.partition(" ")
     if not code.startswith("AC"):
-        code, reste = "", label
-    code = code.rstrip(":–-")
-    colonnes = ["Non acquis", "En cours", "Acquis"]
-    val = NIVEAUX[ac["niveau"]][1] if ac["niveau"] else 0
-    cols = []
-    for i, (titre, crit) in enumerate(zip(colonnes, ac["criteres"]), start=1):
-        actif = val >= i and (val < i + 1)
-        if ac["niveau"] == "ec-a" and i in (2, 3):
-            actif = True
-        lis = "".join(f"<li>{e(c)}</li>" for c in crit)
-        cols.append(f'<div class="grille-col{" actif" if actif else ""}"><b>{titre}</b><ul>{lis}</ul></div>')
-    return f"""<details class="ac">
-<summary><span class="ac-code">{e(code)}</span><span class="ac-nom">{e(reste)}</span>{rendu_niveau(ac["niveau"]) if ac["niveau"] else ""}<span class="ac-plus" aria-hidden="true"></span></summary>
-<div class="grille">{"".join(cols)}</div>
-</details>"""
+        return "", label
+    return code.rstrip(":–-"), reste.lstrip(":–- ").strip()
+
+
+ENTETES = ("Non acquis", "En cours d’acquisition", "Acquis")
+
+
+def colonnes_choisies(niveau):
+    return {"na": {0}, "ec": {1}, "ec-a": {1, 2}, "a": {2}}.get(niveau, set())
+
+
+def rendu_tableau(acs, surligne=None, avec_ac=True):
+    """Tableau d'auto-évaluation tel que sur Mahara : une ligne par AC,
+    une colonne par niveau, la ou les cases retenues sont surlignées."""
+    tete = ('<th scope="col">Apprentissage critique</th>' if avec_ac else "") + "".join(
+        f'<th scope="col" class="col-{i}">{t}</th>' for i, t in enumerate(ENTETES)
+    )
+    lignes = []
+    for r, ac in enumerate(acs):
+        choisies = colonnes_choisies(ac["niveau"]) if avec_ac else set()
+        cellules = ""
+        if avec_ac:
+            code, nom = separer_ac(ac["label"])
+            cellules += f'<th scope="row"><span class="ac-code">{e(code)}</span>{e(nom)}{rendu_niveau(ac["niveau"]) if ac["niveau"] else ""}</th>'
+        for i, crit in enumerate(ac["criteres"]):
+            lis = "".join(
+                f'<li{" class=\"coche\"" if surligne and (i, j) in surligne else ""}>{e(x)}</li>'
+                for j, x in enumerate(crit)
+            )
+            choisi = i in choisies
+            marque = '<span class="marque">Mon niveau</span>' if choisi else ""
+            cellules += f'<td class="col-{i}{" choisi" if choisi else ""}" data-niveau="{ENTETES[i]}">{marque}<ul>{lis}</ul></td>'
+        lignes.append(f"<tr>{cellules}</tr>")
+    return f'<div class="tableau-cadre"><table class="tableau{"" if avec_ac else " tableau-c7"}"><thead><tr>{tete}</tr></thead><tbody>{"".join(lignes)}</tbody></table></div>'
 
 
 def rendu_trace(t):
@@ -354,7 +373,7 @@ def rendu_trace(t):
     return f"""<div class="trace trace-absent"><span><i class="trace-label">{e(t["label"])}</i><b>{e(t["titre"])}</b><small>{e(t["info"])}</small></span></div>"""
 
 
-def rendu_annee(c, annee, idx):
+def rendu_competence_annee(c, annee, idx):
     a = c[annee]
     acs = grilles[annee][idx]
     paras = "".join(f"<p>{e(p)}</p>" for p in a["justification"])
@@ -366,29 +385,63 @@ def rendu_annee(c, annee, idx):
         extra += f"""<div class="enonce"><h5>{e(en["titre"])}</h5><p>{e(en["intro"])}</p><ol>{"".join(f"<li>{r}</li>" for r in en["regles"])}</ol></div>"""
     traces = "".join(rendu_trace(t) for t in a["traces"])
     nb_acquis = sum(1 for x in acs if x["niveau"] == "a")
-    return f"""<div class="annee" data-annee="{annee}" {"hidden" if annee == "but1" else ""}>
-<p class="annee-contexte"><span>Trace principale</span>{e(a["contexte"])}</p>
-<div class="annee-grille">
-<div class="acs"><h4>Apprentissages critiques <small>{nb_acquis}/{len(acs)} acquis · cliquer pour voir la grille</small></h4>{"".join(rendu_ac(x) for x in acs)}</div>
-<div class="justif"><h4>Ma justification</h4>{paras}{extra}</div>
-</div>
-{f'<div class="traces"><h4>Traces</h4><div class="traces-grille">{traces}</div></div>' if traces else ""}
-</div>"""
-
-
-def rendu_competence(c, idx):
-    return f"""<article class="comp {c["couleur"]}" id="{c["id"]}">
+    ident = c["id"] if annee == "but2" else f'{c["id"]}-{annee}'
+    return f"""<article class="comp {c["couleur"]}" id="{ident}">
 <header class="comp-tete">
 <span class="comp-n">{c["n"]}</span>
 <div><p class="comp-verbe">Compétence {c["n"]} · {e(c["verbe"])}</p><h3>{e(c["titre"])}</h3></div>
-<div class="bascule" role="tablist" aria-label="Année">
-<button role="tab" aria-selected="false" data-annee="but1">BUT 1</button>
-<button role="tab" aria-selected="true" data-annee="but2">BUT 2</button>
-</div>
+<p class="comp-score"><b>{nb_acquis}/{len(acs)}</b> AC acquis</p>
 </header>
-{rendu_annee(c, "but1", idx)}
-{rendu_annee(c, "but2", idx)}
+<div class="annee">
+<p class="annee-contexte"><span>Trace principale</span>{e(a["contexte"])}</p>
+<h4>Mon auto-évaluation</h4>
+{rendu_tableau(acs)}
+<div class="justif"><h4>Ma justification</h4><div class="justif-texte">{paras}</div>{extra}</div>
+{f'<div class="traces"><h4>Traces</h4><div class="traces-grille">{traces}</div></div>' if traces else ""}
+</div>
 </article>"""
+
+
+ANNEES = [
+    ("but1", "BUT 1", "2024 – 2025"),
+    ("but2", "BUT 2", "2025 – 2026"),
+    ("but3", "BUT 3", "2026 – 2027"),
+]
+
+
+def rendu_but3():
+    return """<div class="but3">
+<article class="carte c6">
+<p class="carte-sur">En cours · alternance</p>
+<h3>Troisième année chez VEZIM, à Rennes</h3>
+<p>Je suis développeur en alternance de septembre 2026 à août 2027. Les tableaux d’auto-évaluation et les traces de cette dernière année arriveront au fil des semestres 5 et 6, comme pour les deux premières années.</p>
+<ul class="puces">
+<li><b>Semestre 5</b> : mise à jour de mon profil technique avec l’expérience d’alternance, et une infographie sur la recherche.</li>
+<li><b>Semestre 6</b> : un CV entièrement par compétences et une infographie sur mes ambitions professionnelles (métier, structure, domaine).</li>
+<li><b>Projet de groupe</b> : AI Game Master, un jeu de rôle multijoueur mené par une IA (React, NestJS, Prisma, PostgreSQL), en équipe de quatre.</li>
+</ul>
+</article>
+</div>"""
+
+
+def rendu_onglets():
+    boutons, panneaux = [], []
+    for code, nom, dates in ANNEES:
+        actif = code == "but2"
+        if code == "but3":
+            score, contenu = "en cours", rendu_but3()
+        else:
+            tous = [x for t in grilles[code][:6] for x in t]
+            score = f'{sum(1 for x in tous if x["niveau"] == "a")}/{len(tous)} AC acquis'
+            contenu = "\n".join(rendu_competence_annee(c, code, i) for i, c in enumerate(COMPETENCES))
+        boutons.append(
+            f'<button role="tab" id="onglet-{code}" aria-controls="panneau-{code}" aria-selected="{str(actif).lower()}" tabindex="{0 if actif else -1}" data-annee="{code}">'
+            f'<b>{nom}</b><span>{dates} · {score}</span></button>'
+        )
+        panneaux.append(
+            f'<div class="panneau" role="tabpanel" id="panneau-{code}" aria-labelledby="onglet-{code}" tabindex="0"{"" if actif else " hidden"}><div class="comps">{contenu}</div></div>'
+        )
+    return f'<div class="onglets" role="tablist" aria-label="Année du BUT">{"".join(boutons)}</div>{"".join(panneaux)}'
 
 
 def rendu_films():
@@ -419,11 +472,7 @@ def rendu_guitare():
 
 
 def rendu_niveaux_c7(titre, colonnes, surligne):
-    cols = []
-    for i, (nom, items) in enumerate(zip(["Non acquis", "En cours", "Acquis"], colonnes)):
-        lis = "".join(f'<li class="{"coche" if (i, j) in surligne else ""}">{e(x)}</li>' for j, x in enumerate(items))
-        cols.append(f'<div class="grille-col"><b>{nom}</b><ul>{lis}</ul></div>')
-    return f'<details class="ac ac-c7"><summary><span class="ac-nom">{e(titre)}</span><span class="ac-plus" aria-hidden="true"></span></summary><div class="grille">{"".join(cols)}</div></details>'
+    return f'<h4 class="titre-tableau">{e(titre)}</h4>' + rendu_tableau([{"label": None, "criteres": colonnes, "niveau": None}], surligne, avec_ac=False)
 
 
 def c7_grilles():
@@ -431,9 +480,9 @@ def c7_grilles():
     g3 = grilles["but2"][6][0]["criteres"]
     g4 = grilles["but2"][7][0]["criteres"]
     return (
-        rendu_niveaux_c7("Grille · comprendre l’anglais (BUT 1)", g1, {(2, 0), (2, 1), (2, 2)}),
-        rendu_niveaux_c7("Grille · suivre l’actualité des conflits (S3)", g3, {(1, 2), (2, 0), (2, 1)}),
-        rendu_niveaux_c7("Grille · apprendre la guitare (S4)", g4, {(1, 3), (2, 0), (2, 1), (2, 3)}),
+        rendu_niveaux_c7("Mon auto-évaluation · comprendre l’anglais", g1, {(2, 0), (2, 1), (2, 2)}),
+        rendu_niveaux_c7("Mon auto-évaluation · suivre l’actualité", g3, {(1, 2), (2, 0), (2, 1)}),
+        rendu_niveaux_c7("Mon auto-évaluation · la guitare", g4, {(1, 3), (2, 0), (2, 1), (2, 3)}),
     )
 
 
@@ -450,7 +499,7 @@ def tous_les_documents():
 
 def main():
     gabarit = (RACINE / "tools" / "gabarit.html").read_text(encoding="utf-8")
-    comps = "\n".join(rendu_competence(c, i) for i, c in enumerate(COMPETENCES))
+    comps = rendu_onglets()
     jours, joues, total = rendu_guitare()
     g1, g3, g4 = c7_grilles()
 

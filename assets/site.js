@@ -1,16 +1,42 @@
 // Interactions légères : bascule BUT 1 / BUT 2, visionneuse d'images, menu actif, apparitions.
 document.documentElement.classList.add("js");
 
-// Bascule d'année dans chaque compétence
-document.querySelectorAll(".comp").forEach((comp) => {
-  const boutons = comp.querySelectorAll(".bascule button");
-  boutons.forEach((b) => {
-    b.addEventListener("click", () => {
-      boutons.forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-      comp.querySelectorAll(".annee").forEach((a) => { a.hidden = a.dataset.annee !== b.dataset.annee; });
-    });
+// Onglets d'année (BUT 1, BUT 2, BUT 3) avec navigation au clavier
+const onglets = [...document.querySelectorAll('.onglets [role="tab"]')];
+function choisirAnnee(btn, focus) {
+  onglets.forEach((b) => {
+    const actif = b === btn;
+    b.setAttribute("aria-selected", String(actif));
+    b.tabIndex = actif ? 0 : -1;
+    document.getElementById(b.getAttribute("aria-controls")).hidden = !actif;
+  });
+  if (focus) btn.focus();
+}
+onglets.forEach((b, i) => {
+  b.addEventListener("click", () => {
+    choisirAnnee(b);
+    // Si on avait défilé loin dans l'année précédente, on remonte au début de la nouvelle
+    const panneau = document.getElementById(b.getAttribute("aria-controls"));
+    const onglet = document.querySelector(".onglets");
+    const haut = panneau.getBoundingClientRect().top - onglet.offsetHeight - 80;
+    if (haut < 0) scrollBy({ top: haut, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  });
+  b.addEventListener("keydown", (ev) => {
+    const pas = { ArrowRight: 1, ArrowLeft: -1 }[ev.key];
+    if (pas) { ev.preventDefault(); choisirAnnee(onglets[(i + pas + onglets.length) % onglets.length], true); }
   });
 });
+// Un lien vers une compétence d'un onglet caché ouvre d'abord le bon onglet
+function suivreAncre() {
+  const cible = location.hash && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const panneau = cible && cible.closest(".panneau");
+  if (panneau && panneau.hidden) {
+    choisirAnnee(document.getElementById(panneau.getAttribute("aria-labelledby")));
+    cible.scrollIntoView();
+  }
+}
+addEventListener("hashchange", suivreAncre);
+suivreAncre();
 
 // Visionneuse
 const vis = document.querySelector(".visionneuse");
