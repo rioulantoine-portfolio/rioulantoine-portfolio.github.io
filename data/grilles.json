@@ -1,0 +1,968 @@
+{
+ "but1": [
+  [
+   {
+    "label": "AC1 - Implémenter des conceptions simples",
+    "criteres": [
+     [
+      "Ne parvient pas à traduire une conception en code",
+      "Code non fonctionnel ou erreurs bloquantes",
+      "Noms de variables incohérents ou présence de variables avec des noms similaires"
+     ],
+     [
+      "Code fonctionnel mais avec des erreurs mineures",
+      "Problèmes de lisibilité et d’organisation du code"
+     ],
+     [
+      "Code fonctionnel et bien structuré",
+      "Choix corrects d’utilisation des fonctions",
+      "Code sans redondance"
+     ]
+    ],
+    "niveau": null
+   },
+   {
+    "label": "AC2 - Élaborer des conceptions simples",
+    "criteres": [
+     [
+      "Difficulté à élaborer un algorithme qui correspond aux besoins",
+      "Conception incomplète ou incohérente",
+      "Absence de structuration logique des éléments"
+     ],
+     [
+      "Élaboration d’une conception correcte mais perfectible",
+      "Modélisation parfois confuse ou non documentée",
+      "Choix de structures partiellement adaptés"
+     ],
+     [
+      "Conception claire et bien structurée",
+      "Documentation détaillée des choix",
+      "Utilisation adaptée des diagrammes et outils de conception"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC3 - Faire des essais et évaluer leurs résultats en regard des spécifications",
+    "criteres": [
+     [
+      "Absence de tests ou tests mal définis",
+      "Ne sait pas analyser les résultats",
+      "Laisse des bugs non corrigés",
+      "Absence totale de commentaires"
+     ],
+     [
+      "Résolution de certains bugs mais manque de méthodologie",
+      "Tests non systématiques ou peu exploitables"
+     ],
+     [
+      "Stratégie de tests complète et rigoureuse",
+      "Analyse approfondie des résultats et corrections pertinentes",
+      "Validation efficace du bon fonctionnement du code",
+      "Écriture de commentaires cohérents et précis"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC4 - Développer des interfaces utilisateurs",
+    "criteres": [
+     [
+      "Interface non fonctionnelle ou mal affichée",
+      "Interface qui ne respect pas les normes d’accessibilité",
+      "Absence de prise en compte de l’ergonomie",
+      "Ne pas afficher l’erreur clairement"
+     ],
+     [
+      "Interface fonctionnelle mais peu intuitive",
+      "Gestion basique des entrées utilisateur",
+      "Design rudimentaire sans cohérence",
+      "Utiliser des couleur adapté (cercle chromatique)"
+     ],
+     [
+      "Cohérence entre les écrans (terminologie constante)",
+      "Bonne gestion des interactions et des erreurs",
+      "Respect des principes de design et d’accessibilité",
+      "Pas plus de 7 fonctionnalités par onglet",
+      "Ne pas associer de couleurs non complémentaires (",
+      "rouge-bleu",
+      ",",
+      "violet-jaune",
+      ",",
+      "vert-jaune",
+      ")"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC1 : Analyser un problème avec méthode (découpage en éléments algorithmiques simples, structure de données...)",
+    "criteres": [
+     [
+      "n’utilise pas ou mal les concepts algorithmiques de base",
+      "Absence de décomposition du problème"
+     ],
+     [
+      "Imprécisions dans l’identification du problème",
+      "Analyse incomplète de certaines parties du sujet"
+     ],
+     [
+      "Identifie clairement les éléments clés du problème",
+      "Utilise des concepts algorithmiques et des structures de données adaptés"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 : Comparer des algorithmes pour des problèmes classiques (tris simples, recherche...)",
+    "criteres": [
+     [
+      "Aucun algorithme testé",
+      "Résultats incohérents",
+      "Pas de critère de comparaison"
+     ],
+     [
+      "Critères mal définis ou mal utilisés",
+      "Analyse non approfondie"
+     ],
+     [
+      "Justification basée sur des critères mesurables",
+      "Test efficace et cohérent",
+      "Critères de performance et complexité analysés",
+      "Résultats bien documentés"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC3 : Formaliser et mettre en œuvre des outils mathématiques pour l’informatique",
+    "criteres": [
+     [
+      "Usage d’outils mathématiques non approprié",
+      "Formules utilisées incorrectes",
+      "Fautes de calcul"
+     ],
+     [
+      "Démarche réflexive incomplète",
+      "Trop peu de détails sur les étapes",
+      "Mauvaise mise en page"
+     ],
+     [
+      "Usage précis et adapté des outils",
+      "Capacité à formaliser des problèmes informatiques de manière précise.",
+      "Résultats corrects et validés par des tests"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC1 : Identifier les différents composants",
+    "criteres": [
+     [
+      "Manque de compréhension dans l’utilité des différents composants",
+      "Confusion entre les composants"
+     ],
+     [
+      "Connaître les composants principaux d’une machine (CPU, RAM, etc..)"
+     ],
+     [
+      "Connaître l’utilité des composants d’une machine",
+      "Savoir placer la totalité des composants d’une machine"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 : Utiliser les fonctionnalités de base d’un système multi tâches / multi utilisateurs",
+    "criteres": [
+     [
+      "Incapacité d’exécuter des tâches simples",
+      "Ne pas comprendre / savoir utiliser les fonctionnalités du multitâches et multi-utilisateurs"
+     ],
+     [
+      "Réussir à gérer les tâches",
+      "Réussir à gérer les groupes et utilisateurs"
+     ],
+     [
+      "Réussir à faire passer une tache en fond ou l’en en faire sortir",
+      "Réussir à trouver les informations d’une tâche en cours (PID, nom, etc..) et savoir les utiliser (tuer, mettre en pause, etc..)"
+     ]
+    ],
+    "niveau": "ec"
+   },
+   {
+    "label": "AC3 : Installer et configurer un système d’exploitation et des outils de développement",
+    "criteres": [
+     [
+      "Ne pas parvenir à téléverser un fichier ISO sur une machine",
+      "Ne pas réussir à créer un manuel d’installation et de configuration d’une machine."
+     ],
+     [
+      "Réussir à installer un système d’exploitation sur une machine sans réussir à le configurer (création d’utilisateurs, de super utilisateurs, personnalisation interface, etc..)",
+      "Réussir à installer des application"
+     ],
+     [
+      "Savoir utiliser le terminal d’un système d’exploitation",
+      "Réussir à configurer des applications avancées",
+      "Savoir modifier des paramètres ou des configuration d’un système d’exploitation pour le personnaliser"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC4 : Configurer un poste de travail dans un réseau d’entreprise",
+    "criteres": [
+     [
+      "Ne pas réussir à schématiser les différents rôles un réseau en fonction des utilisateurs"
+     ],
+     [
+      "Réussir à créer plusieurs rôles et à leur attribuer différentes permissions en faisant des erreurs"
+     ],
+     [
+      "Configurer les différents rôles et permissions des différents utilisateurs d’une entreprise"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC 1: Mettre à jour et interroger une base de données relationnelle (en requêtes directes ou à travers une application)",
+    "criteres": [
+     [
+      "Je ne sais pas comment utiliser et manipuler les bonnes requêtes pour obtenir les résultats souhaités",
+      "Je ne connais pas l’interface de base en SQL et ne peux pas me repérer dessus."
+     ],
+     [
+      "Je fais des requêtes compliqués au lieu d’utiliser les opérateurs adaptés",
+      "Je connais que la syntaxe pour mettre à jour ma base de données"
+     ],
+     [
+      "Je peux mettre a jour ma base de donnée efficacement en prenant en compte, clés étrangères et autres spécificités",
+      "Mes requêtes sont fluides et concises et je comprends la structure d’une requête"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC 2: Visualiser des données",
+    "criteres": [
+     [
+      "Mes requêtes sont mal structurées, les mots clés sont mal placés.La syntaxe n’est pas respectée.",
+      "Je n’utilise pas les bons mots clés pour accéder aux informations souhaitées"
+     ],
+     [
+      "Je peux interpréter et comprendre la base données",
+      "Je n’arrive à faire que des jointures basiques"
+     ],
+     [
+      "Mes requêtes permettent de visualiser la base de donnée dans son entièreté et de manière plus ou moins spécifique",
+      "Je peux cibler certaines zones de la base de donnée via des requête ou jointure complexes",
+      "Je sais représenter ma base de donnée sous différentes formes pour faciliter sa visualisation"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC 3: Concevoir une base de données relationnelle à partir d’un cahier des charges",
+    "criteres": [
+     [
+      "J’utilise des verbes tels que “lier”, “associer”, etc… dans mes associations",
+      "J’écris polysèmes, synonymes et valeurs calculées dans mon DD",
+      "Je construis la base de données selon mes critères sans consulter le client",
+      "Je n'utilise pas de règle pour tracer mon MCD et mon MLD"
+     ],
+     [
+      "Je respecte les conventions graphiques et littérales",
+      "Les cardinalités fonctionnent techniquement mais ne sont pas adaptées (1 au lieu de 0, n au lieu de 1)"
+     ],
+     [
+      "Je réutilise les verbes de l’énoncé/de la situation quand je choisis des verbes pour les associations",
+      "Je construis ma base de données et les cardinalités selon les règles de gestion et/ou cahier des charges"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC1 –Appréhender les besoins du client et de l’utilisateur",
+    "criteres": [
+     [
+      "Prise en compte faible des besoins de l'utilisateur final",
+      "Appréhender approximativement les besoins client"
+     ],
+     [
+      "Prise en compte seulement des besoin de l’utilisateur final"
+     ],
+     [
+      "Prise en compte des besoins de l’utilisateur final et de ses contraintes technique et fonctionnelle"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 –Mettre en place les outils de gestion de projet",
+    "criteres": [
+     [
+      "Organiser le projet de façon simple et sans support",
+      "Réflexion incomplète des risque et des coûts",
+      "Aucune utilisation de QQOQCP"
+     ],
+     [
+      "Organiser le projet de avec PERT et GANTT mais ne pas ou mal les utiliser",
+      "Manque de précision dans l’analyse des risques",
+      "Quelques questions du QQOQCP non pertinentes"
+     ],
+     [
+      "Organiser le projet de avec PERT et GANTT de manière efficace",
+      "Réflexion rédiger et complète des risque et des coûts"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC3 – Identifier les acteurs et les différentes phases d’un cycle de d éveloppement",
+    "criteres": [
+     [
+      "Ne pas savoir identifier qui appartient au cycle de développement"
+     ],
+     [
+      "Identification vague des acteurs du projet",
+      "Répartition des tâches peu réfléchi"
+     ],
+     [
+      "Identification des points fort et points faible des acteurs du projet et s’adapter à ceux ci",
+      "Répartition des tâches réfléchi et organisé à l’aide d’une matrice d’Eisenhower"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC1 – Comprendre l’écosystème numérique et s’y intégrer",
+    "criteres": [
+     [
+      "Ne comprend pas le fonctionnement de l’écosystème numérique ; difficultés à s'intégrer efficacement dans une équipe."
+     ],
+     [
+      "Commence à identifier les interactions au sein d'une équipe, mais a du mal à s'adapter aux dynamiques collectives."
+     ],
+     [
+      "Identifie clairement les interactions et collabore efficacement avec les différents membres d’une équipe."
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 – Identifier les compétences requises selon les secteurs informatiques",
+    "criteres": [
+     [
+      "Confond ou ne distingue pas les différents secteurs de l'informatique."
+     ],
+     [
+      "Connaît certaines compétences utiles (écoute, gestion des conflits) mais ne les applique pas systématiquement."
+     ],
+     [
+      "Maîtrise la communication en équipe et comprend le fonctionnement des différents secteurs de l'informatique."
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC3 – Identifier les statuts, fonctions et rôles au sein d’une équipe pluridisciplinaire",
+    "criteres": [
+     [
+      "Ne connaît pas les statuts des membres d'une équipe informatique et ne perçoit pas leur utilité."
+     ],
+     [
+      "A une idée générale des responsabilités de chaque membre sans en comprendre pleinement les implications."
+     ],
+     [
+      "Identifie précisément les rôles des membres et comprend leur complémentarité au sein de l'équipe."
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC4 – Développer des compétences interpersonnelles pour le travail en équipe",
+    "criteres": [
+     [
+      "N'interagit pas avec les autres membres de l’équipe ; travaille de manière isolée."
+     ],
+     [
+      "Doit améliorer la prise en charge des responsabilités et la communication avec l'équipe."
+     ],
+     [
+      "Fait preuve d'une bonne écoute et suit efficacement les directives au sein de l'équipe."
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": null,
+    "criteres": [
+     [
+      "Je n'ai pas regarder de films/séries en anglais",
+      "Je ne comprends rien sans les sous-titres",
+      "Je me perds dans l'histoire quand c'est en anglais"
+     ],
+     [
+      "Je regarde des films/séries en anglais avec sous-titres français",
+      "Je commence à regarder avec les sous-titres anglais",
+      "J'arrive a suivre les scènes ou des dialogues simples"
+     ],
+     [
+      "Je regarde des films/séries en anglais sans sous-titres",
+      "Je comprends l’essentiel sans sous-titres",
+      "Je suis capable de suivre l’histoire sans aide"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ]
+ ],
+ "but2": [
+  [
+   {
+    "label": "AC1 – Élaborer et implémenter les spécifications fonctionnelles et non fonctionnelles",
+    "criteres": [
+     [
+      "Exigences non comprises ou mal interprétées",
+      "Manque de documents (pas de user stories, cas d'utilisation…)",
+      "Fonctionnalités absentes par rapport au besoin client"
+     ],
+     [
+      "Spécifications partielles",
+      "Critères d'acceptation incomplets ou peu exploitables",
+      "Certaines contraintes non fonctionnelles oubliées (performances, sécurité,...)"
+     ],
+     [
+      "Spécifications complètes et structurées",
+      "Besoins utilisateurs et techniques clairement traduits",
+      "Critères d'acceptation validés par les tests"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 – Appliquer des principes d’accessibilité et d’ergonomie",
+    "criteres": [
+     [
+      "Interface difficile ou impossible à utiliser",
+      "Problèmes de lisibilité : contraste, labels, feedbacks absents",
+      "Navigation incohérente"
+     ],
+     [
+      "Interface fonctionnelle mais peu intuitive",
+      "Accessibilité partielle (ex : pas d'utilisation clavier)",
+      "Responsive partiel ou pas testé"
+     ],
+     [
+      "Interface fluide, intuitive et logique",
+      "Respect de bonnes pratiques d'accessibilité (contrastes, ARIA…)",
+      "Navigation claire avec retours visuels (feedback utilisateur)"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC3 – Adopter de bonnes pratiques de conception et de programmation",
+    "criteres": [
+     [
+      "Code confus, non documenté",
+      "Nom des variables peu clairs",
+      "Pas de découpage logique → tout dans un seul fichier"
+     ],
+     [
+      "Architecture présente mais améliorable",
+      "Quelques commentaires et conventions respectées",
+      "Git utilisé mais désorganisé (commits flous)"
+     ],
+     [
+      "Architecture propre (séparation des responsabilités)",
+      "Code propre et lisible, documentation utile",
+      "Git avec bonnes pratiques : branches, messages clairs"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC4 – Vérifier et valider la qualité de l’application par les tests",
+    "criteres": [
+     [
+      "Aucun test écrit ou exécuté",
+      "Bugs non identifiés, pas d'analyse des écarts"
+     ],
+     [
+      "Tests uniquement sur fonctionnalités principales",
+      "Bugs identifiés, quelques corrections",
+      "Pas d'automatisation"
+     ],
+     [
+      "Tests complets & analysés (unitaires + intégration)",
+      "Automatisation ou script de tests",
+      "Validation claire des écarts et corrections appliquées"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC1 - Choisir des structures de données complexes adaptées au problème",
+    "criteres": [
+     [
+      "Les structures utilisées ne permettent pas de résoudre correctement le problème",
+      "Les données sont dupliquées ou mal organisées",
+      "Je choisis par habitude, sans réfléchir au besoin"
+     ],
+     [
+      "Je choisis une structure cohérente mais le choix n'est pas justifié",
+      "J'utilise quelques structures avancées (Set, Map…)",
+      "Je modifie une structure si elle pose un souci"
+     ],
+     [
+      "Je compare plusieurs structures avant de choisir",
+      "Mon choix prend en compte la performance et la mémoire",
+      "Je peux expliquer pourquoi ma structure est la meilleure pour ce cas"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 - Utiliser des techniques algorithmiques adaptées pour des problèmes complexes",
+    "criteres": [
+     [
+      "Les résultats sont faux ou incomplets",
+      "L'algorithme ne correspond pas au type de problème",
+      "J'applique une solution \"au hasard\""
+     ],
+     [
+      "L'algorithme fonctionne mais est trop lent ou lourd",
+      "Je fais quelques optimisations sans mesure concrète",
+      "J'utilise parfois des algorithmes appris en cours"
+     ],
+     [
+      "Je choisis un algorithme en fonction des contraintes (temps, mémoire, structure)",
+      "J'analyse la complexité O(n)",
+      "Je propose des améliorations pertinentes"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC3 - Comprendre les enjeux et moyens de sécurisation des données et du code",
+    "criteres": [
+     [
+      "Les données ne sont pas vérifiées avant traitement",
+      "Le programme peut planter ou être exploité",
+      "Pas de gestion des entrées malveillantes"
+     ],
+     [
+      "Je filtre certaines données mais pas toutes",
+      "Gestion d'erreur partielle",
+      "Mots de passe ou données sensibles peu protégés"
+     ],
+     [
+      "Vérification de toutes les données avant utilisation",
+      "Traitement sécurisé contre les injections et débordements",
+      "Traçabilité et gestion correcte des erreurs"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC4 - Évaluer l’impact environnemental et sociétal des solutions proposées",
+    "criteres": [
+     [
+      "Je ne prends pas en compte les ressources utilisées",
+      "L'application gaspille CPU / mémoire",
+      "Pas de réflexion sur l'impact des choix techniques"
+     ],
+     [
+      "Quelques optimisations mais sans justification",
+      "Impact évoqué après coup",
+      "Améliorations ponctuelles"
+     ],
+     [
+      "Optimisation pensée dès la conception",
+      "Solution plus économe en ressources",
+      "Documentation des impacts réduits sur l'environnement ou l'utilisation"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC1 : Concevoir et développer des applications communicantes",
+    "criteres": [
+     [
+      "L'application ne parvient pas à communiquer avec un autre service",
+      "Protocole utilisé incorrect ou non respecté",
+      "Aucune gestion des erreurs réseau"
+     ],
+     [
+      "Communication fonctionnelle mais instable",
+      "Le protocole est utilisé mais sans justification",
+      "Tests réseaux incomplets"
+     ],
+     [
+      "Communication fiable entre services (API / socket / client-serveur)",
+      "Protocole adapté au besoin du projet",
+      "Gestion et analyse des erreurs réseau documentées"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 : Déployer des services sur un serveur ou une machine virtuelle",
+    "criteres": [
+     [
+      "Communication fiable entre services (API / socket / client-serveur)",
+      "Protocole adapté au besoin du projet",
+      "Gestion et analyse des erreurs réseau documentées"
+     ],
+     [
+      "Déploiement réussi mais procédure manuelle et erreurs basiques",
+      "Configuration basique du serveur",
+      "Accès à distance fonctionnel mais sans optimisation"
+     ],
+     [
+      "Déploiement",
+      "Configuration du serveur documentée et optimisée",
+      "Service accessible et performant en production"
+     ]
+    ],
+    "niveau": "ec"
+   },
+   {
+    "label": "AC3 : Sécuriser les services et les données transmises",
+    "criteres": [
+     [
+      "Aucune mesure de sécurité mise en place",
+      "Communication en clair sans chiffrement",
+      "Données personnelles exposées",
+      "Aide obligatoire pour réussir"
+     ],
+     [
+      "Chiffrement basique (HTTPS/TLS) implémenté",
+      "Authentification présente mais incomplète",
+      "Peu de contrôles d'accès",
+      "Installation réalisée avec aide"
+     ],
+     [
+      "Vérification fonctionnelle",
+      "Paramétrage complet",
+      "Installation autonome"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC1 - Optimiser les modèles de données de l'entreprise",
+    "criteres": [
+     [
+      "Requêtes SQL non fonctionnelles ou très inefficaces",
+      "Aucune utilisation de jointures appropriées",
+      "Résultats incomplets ou incorrects"
+     ],
+     [
+      "Requêtes fonctionnelles mais inefficaces (absence d'index, mauvaises jointures)",
+      "Utilisation basique de SELECT, WHERE, JOIN",
+      "Peu d'utilisation de fonctions agrégées ou avancées"
+     ],
+     [
+      "Requêtes optimisées avec index appropriés et plans d'exécution analysés",
+      "Utilisation correcte des jointures, sous-requêtes, procédures,..."
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 - Assurer la confidentialité des données (intégrité et sécurité)",
+    "criteres": [
+     [
+      "Aucune gestion des droits utilisateurs",
+      "Mots de passe en clair ou absent",
+      "Données sensibles non chiffrées"
+     ],
+     [
+      "Utilisateurs créés mais avec droits excessifs",
+      "Mots de passe basiquement protégés",
+      "Certaines données sensibles chiffrées"
+     ],
+     [
+      "Utilisateurs avec droits minimaux et rôles bien définis",
+      "Mots de passe chiffrés avec algorithmes forts",
+      "Données sensibles chiffrées et audit des accès en place",
+      "Adapté à des utilisations professionnels et limités à certaines personnes"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC3 - Organiser la restitution de données à travers la programmation et la visualisation",
+    "criteres": [
+     [
+      "Connexion à la base de données non fonctionnelle",
+      "Les données ne sont pas persistantes",
+      "Aucune gestion des erreurs de base de données"
+     ],
+     [
+      "Connexion fonctionnelle mais aucune gestion d'erreur",
+      "Certaines données sont persistantes mais la totalité ne l'est pas",
+      "Peu de protection contre les injections SQL"
+     ],
+     [
+      "Connexion robuste avec gestion d'erreur et reconnexions automatiques",
+      "Toutes les données sont persistantes et respecte les règles liés aux bases de données",
+      "Protection contre les injections SQL"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC4 - Manipuler des données hétérogènes",
+    "criteres": [
+     [
+      "Incapacité à importer ou exploiter des données de sources différentes",
+      "Données incohérentes, non nettoyées ou non typées",
+      "Aucune harmonisation des structures ou des unités",
+      "Erreurs fréquentes lors du traitement des données"
+     ],
+     [
+      "Importation possible de plusieurs formats simples (CSV, Excel, JSON)",
+      "Nettoyage partiel des données (suppression de valeurs nulles, doublons)",
+      "Conversion basique des types de données",
+      "Difficultés à fusionner des sources hétérogènes"
+     ],
+     [
+      "Importation et exploitation de données issues de sources multiples (bases de données, fichiers, API, flux externes)",
+      "Harmonisation des formats, des structures et des unités de données",
+      "Automatisation des traitements et traçabilité des transformations"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC1 – Appréhender les besoins du client et de l’utilisateur",
+    "criteres": [
+     [
+      "Difficulté à comprendre la demande exprimée",
+      "Confusion entre besoin, contrainte et solution technique",
+      "Besoins incomplets ou contradictoires"
+     ],
+     [
+      "Compréhension partielle des besoins",
+      "Distinction incomplète entre besoins client et utilisateur",
+      "Validation des besoins insuffisante"
+     ],
+     [
+      "Compréhension claire des besoins métiers et utilisateurs",
+      "Distinction claire entre besoins, contraintes et solutions",
+      "Reformulation et validation des besoins avec les parties prenantes"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 – Mettre en place les outils de gestion de projet",
+    "criteres": [
+     [
+      "Aucun outil de gestion de projet utilisé (Trello,...)",
+      "Organisation du travail inexistante ou inefficace",
+      "Absence de planification ou de suivi"
+     ],
+     [
+      "Utilisation basique d’outils (planning simple, liste de tâches)",
+      "Outils peu adaptés ou mal exploités",
+      "Suivi irrégulier de l’avancement"
+     ],
+     [
+      "Choix et mise en place d’outils adaptés (Gantt, Kanban, Trello, Jira, etc.)",
+      "Organisation claire des tâches et des responsabilités",
+      "Suivi régulier de l’avancement et des livrables",
+      "Adaptation des outils au contexte du projet"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC3 – Identifier les acteurs et les phases d’un cycle de développement",
+    "criteres": [
+     [
+      "Méconnaissance des rôles et responsabilités",
+      "Phases du projet non identifiées ou mal ordonnées",
+      "Confusion entre les acteurs du projet"
+     ],
+     [
+      "Identification partielle des acteurs (client, développeurs, chef de projet)",
+      "Connaissance basique des phases du cycle de développement",
+      "Difficulté à relier acteurs et responsabilités"
+     ],
+     [
+      "Identification claire de tous les acteurs du projet et de leurs rôles",
+      "Maîtrise des phases du cycle de développement (analyse, conception, réalisation, test, livraison)",
+      "Vision globale et structurée du projet"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC4 – Définir et mettre en œuvre une démarche de suivi de projet",
+    "criteres": [
+     [
+      "Absence de méthode de suivi",
+      "Aucun indicateur de progression",
+      "Problèmes non anticipés ni suivis"
+     ],
+     [
+      "Mise en place d’un suivi simple",
+      "Indicateurs partiels (avancement des tâches)",
+      "Réactions tardives aux problèmes"
+     ],
+     [
+      "Suivi régulier et communication avec les acteurs avec indicateurs",
+      "Capacité à ajuster le projet en fonction des écarts",
+      "Démarche adaptée à un contexte professionnel"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": "AC1 – Comprendre la diversité, la structure et la dimension de l’informatique dans une organisation",
+    "criteres": [
+     [
+      "La variété des structures (ESN, DSI, etc.) et des métiers est peu perçue, la place de l’informatique reste vague."
+     ],
+     [
+      "Les grandes formes d’organisation et quelques fonctions types sont identifiées, sans vision globale très précise."
+     ],
+     [
+      "Les différents modes d’organisation et les principaux métiers sont situés, avec une compréhension de leurs interactions."
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC2 – Appliquer une démarche pour intégrer une équipe informatique",
+    "criteres": [
+     [
+      "La posture d’intégration (présentation, prise d’informations, repérage des pratiques) est peu préparée ou peu adaptée."
+     ],
+     [
+      "Une démarche d’intégration est amorcée (présentation, questions, observation), mais manque encore de structure ou de continuité."
+     ],
+     [
+      "Une démarche structurée est mise en œuvre pour comprendre le fonctionnement de l’équipe et trouver progressivement sa place."
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC3 – Mobiliser les compétences interpersonnelles pour intégrer une équipe",
+    "criteres": [
+     [
+      "Communication irrégulière",
+      "Coopération limitée"
+     ],
+     [
+      "Échanges présents",
+      "Ajustements nécessaires"
+     ],
+     [
+      "Communication constructive",
+      "Coopération efficace"
+     ]
+    ],
+    "niveau": "a"
+   },
+   {
+    "label": "AC4 – Rendre compte de son activité professionnelle",
+    "criteres": [
+     [
+      "Travail peu documenté",
+      "Suivi difficile et mal documenté"
+     ],
+     [
+      "Comptes rendus ponctuels avec certains oublis",
+      "Informations partielles"
+     ],
+     [
+      "Communication régulière",
+      "Synthèses claires",
+      "Suivi facilité"
+     ]
+    ],
+    "niveau": "a"
+   }
+  ],
+  [
+   {
+    "label": null,
+    "criteres": [
+     [
+      "Je n'ai pas regarder les actualités des conflits",
+      "Je me limite aux actualités dus aux sujets",
+      "Je ne regarde pas régulièrement"
+     ],
+     [
+      "Je regarde l'actualités sur quelques médias français",
+      "Je commence à regarder le plus d'actualité même si j'en évite certaines",
+      "J'arrive a regardé régulièrement malgré des oublis"
+     ],
+     [
+      "Je regarde les actualités sur les médias spécialisés",
+      "Je me renseigne sur tous les sujets",
+      "Je suis capable de suivre l’actualité de manière continu"
+     ]
+    ],
+    "niveau": null
+   }
+  ],
+  [
+   {
+    "label": null,
+    "criteres": [
+     [
+      "Je ne connais pas encore la position des doigts pour les accords de base.",
+      "Je ne sais pas lire une tablature (chiffres et cordes).",
+      "Je connais 1 seul accord.",
+      "Je joue de manière très irrégulière."
+     ],
+     [
+      "Je connais 3 accords ouverts principaux.",
+      "Je commence à apprendre les versions Majeures et Mineures.",
+      "Je déchiffre des tablatures et riffs simples",
+      "J'arrive à suivre le rythme de 30 changements d'accords à la minute (A --> B, b-->A par exemple)",
+      "Je suis capable d'apprendre des parties de morceaux sans accords complets."
+     ],
+     [
+      "Je connais les accords ouverts principaux (",
+      "A, E, D, G, C",
+      ") mais je fais des erreurs.",
+      "Je lis une tablature rapidement et je place mes doigts instinctivement sur les bonnes cordes.",
+      "J'arrive à suivre le rythme de 60 changements d'accords à la minute (A --> B, b-->A par exemple)",
+      "Je suis capable d'apprendre des morceaux sans accords complets."
+     ]
+    ],
+    "niveau": null
+   }
+  ]
+ ]
+}
