@@ -340,7 +340,8 @@ sup { font-size: .6em; }
 .profil .carte { grid-column: span 2; }
 .profil .carte-disc { grid-column: span 3; }
 .profil .carte-orientation { grid-column: span 3; }
-@media (max-width: 900px) { .profil { grid-template-columns: 1fr; } .profil .carte, .profil .carte-disc, .profil .carte-orientation { grid-column: auto; } }
+.profil .carte-xp { grid-column: span 6; }
+@media (max-width: 900px) { .profil { grid-template-columns: 1fr; } .profil .carte, .profil .carte-disc, .profil .carte-orientation, .profil .carte-xp { grid-column: auto; } }
 .missions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 @media (max-width: 900px) { .missions { grid-template-columns: 1fr; } }
 .mission { background: var(--cl); border: 2px solid var(--encre); border-radius: var(--r); padding: 22px; }
