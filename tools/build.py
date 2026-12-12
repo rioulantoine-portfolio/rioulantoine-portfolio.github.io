@@ -436,19 +436,7 @@ def rendu_competence_s5(c):
 
 def rendu_but3():
     cartes = "\n".join(rendu_competence_s5(c) for c in but3_s5)
-    return f"""<div class="but3">
-<article class="carte c6">
-<p class="carte-sur">En cours - alternance</p>
-<h3>Troisième année chez VEZIM, à Rennes</h3>
-<p>Je suis développeur en alternance de septembre 2026 à août 2027, en parcours A : réalisation d’applications (conception, développement, validation). Au semestre 5, trois compétences sont travaillées au niveau 3 : Réaliser, Optimiser et Collaborer. Voici mon positionnement au point d’étape du semestre 5.</p>
-<ul class="puces">
-<li><b>Semestre 5</b> : mise à jour de mon profil technique avec l’expérience d’alternance, et une infographie sur la recherche.</li>
-<li><b>Semestre 6</b> : un CV entièrement par compétences et une infographie sur mes ambitions professionnelles (métier, structure, domaine).</li>
-<li><b>Projet de groupe</b> : AI Game Master, un jeu de rôle multijoueur mené par une IA (React, NestJS, Prisma, PostgreSQL), en équipe de quatre.</li>
-</ul>
-</article>
-</div>
-{cartes}"""
+    return cartes
 
 
 def rendu_onglets():
